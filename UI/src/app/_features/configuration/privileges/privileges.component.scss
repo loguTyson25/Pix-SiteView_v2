@@ -1,0 +1,154 @@
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--alert-border);
+  border-radius: 12px;
+  padding: 20px;
+  color: var(--text-color);
+}
+
+/* ── Title ── */
+h4 {
+  color: var(--text-color);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ── Dropdown ── */
+.p-dropdown {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--alert-border) !important;
+  border-radius: 8px !important;
+  color: var(--text-color) !important;
+
+  .p-dropdown-label {
+    color: var(--text-color) !important;
+    // background: transparent !important;
+  }
+
+  .p-dropdown-trigger {
+    color: var(--text-color) !important;
+    // background: transparent !important;
+  }
+
+  &:hover {
+    border-color: var(--brand-primary) !important;
+  }
+
+  &.p-focus {
+    border-color: var(--brand-primary) !important;
+    box-shadow: 0 0 0 2px rgba(var(--brand-primary-rgb), 0.15) !important;
+  }
+}
+
+/* Dropdown panel */
+.p-dropdown-panel {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--alert-border) !important;
+  border-radius: 8px !important;
+
+  .p-dropdown-item {
+    color: var(--text-color) !important;
+    // background: transparent !important;
+
+    &:hover {
+      background: rgba(100, 116, 139, 0.15) !important;
+    }
+
+    &.p-highlight {
+      background: rgba(var(--brand-primary-rgb), 0.15) !important;
+      color: var(--brand-primary) !important;
+    }
+  }
+}
+
+/* ── Back button ── */
+.p-button-secondary {
+  background: var(--card-bg) !important;
+  border-color: 1px solid var(--alert-border);
+  color: var(--text-color) !important;
+  border-radius: 8px !important;
+
+  &:hover {
+    background: rgba(100, 116, 139, 0.15) !important;
+    box-shadow: 0 0 0 2px rgba(var(--brand-primary-rgb), 0.15) !important;
+  }
+}
+
+/* ── Inner card (privilege list) ── */
+.card.p-fluid {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--alert-border) !important;
+  border-radius: 10px !important;
+}
+
+/* ── Module name header ── */
+h5 {
+  color: var(--text-color) !important;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+/* Light theme module header */
+:host-context(.light-theme) h5 {
+  background-color: #f0eded !important;
+  border: 1px solid #e2e8f0;
+}
+
+/* Dark theme module header */
+:host-context(.dark-theme) h5,
+:host-context(.theme-dark) h5 {
+  background-color: rgba(100, 116, 139, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Privilege label ── */
+label {
+  color: var(--text-color) !important;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ── Input Switch ── */
+.p-inputswitch {
+  .p-inputswitch-slider {
+    background: var(--alert-border) !important;
+    border-radius: 20px !important;
+    transition: background 0.2s ease !important;
+  }
+
+  &.p-inputswitch-checked .p-inputswitch-slider {
+    background: var(--brand-primary) !important;
+  }
+
+  &:not(.p-disabled):hover .p-inputswitch-slider {
+    background: #64748b !important;
+  }
+
+  &:not(.p-disabled):hover.p-inputswitch-checked .p-inputswitch-slider {
+    background: var(--brand-primary-dark) !important;
+  }
+
+  &.p-focus .p-inputswitch-slider {
+    box-shadow: 0 0 0 2px rgba(var(--brand-primary-rgb), 0.25) !important;
+  }
+}
+
+/* ── Toast ── */
+.p-toast {
+  .p-toast-message {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--alert-border) !important;
+    color: var(--text-color) !important;
+    border-radius: 10px !important;
+
+    .p-toast-message-text {
+      color: var(--text-color) !important;
+    }
+
+    .p-toast-icon-close {
+      color: var(--text-color) !important;
+    }
+  }
+}

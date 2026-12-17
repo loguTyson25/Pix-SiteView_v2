@@ -1,0 +1,12 @@
+<footer class="layout-footer" *ngIf="brand.config.sections.showFooter">
+    <span class="footer-brand">
+        <img *ngIf="brand.url(brand.config.assets.appLogo)" [src]="brand.url(brand.config.assets.appLogo)" alt="" />
+        <span [innerHTML]="brand.config.footer.copyright"></span>
+    </span>
+    <span class="footer-credit" *ngIf="brand.config.sections.showDevelopedBy && brand.config.footer.developedBy">
+        Developed by
+        <a [href]="brand.config.footer.developedByUrl || brand.config.app.websiteUrl" target="_blank" rel="noopener">
+            {{ brand.config.footer.developedBy }}
+        </a>
+    </span>
+</footer>

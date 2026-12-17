@@ -1,0 +1,215 @@
+<div class="bc-page">
+  <!-- Header -->
+  <div class="bc-header">
+    <div>
+      <h2 class="bc-title">Branding Configuration</h2>
+      <div class="bc-breadcrumb">
+        <a routerLink="/">Home</a>
+        <span>/</span>
+        <span>Branding Configuration</span>
+      </div>
+    </div>
+
+    <div class="bc-header-actions">
+      <span class="bc-changes" *ngIf="changedCount > 0">
+        <i class="pi pi-circle-fill"></i> {{ changedCount }} unsaved {{ changedCount === 1 ? 'change' : 'changes' }}
+      </span>
+      <button
+        *ngxPermissionsOnly="canEdit"
+        pButton
+        type="button"
+        icon="pi pi-save"
+        label="Save All Settings"
+        class="bc-save-all"
+        [disabled]="busy || changedCount === 0"
+        (click)="saveAll()"
+      ></button>
+    </div>
+  </div>
+
+  <!-- Where saves go -->
+  <div class="bc-notice" *ngIf="!loading && store === 'browser'" role="status">
+    <i class="pi pi-info-circle"></i>
+    <div>
+      <strong>Changes are saved in this browser only.</strong>
+      The API at this address has no branding endpoint yet, so settings cannot be stored in the database for
+      other users. Point the app at the updated API (it adds <code>api/Branding</code>) and save again to apply them for everyone.
+    </div>
+  </div>
+
+  <!-- Section shortcuts -->
+  <nav class="bc-jump" aria-label="Sections">
+    <button type="button" class="bc-jump-link" *ngFor="let section of sections" (click)="jumpTo(section.id)">
+      <i [class]="section.icon"></i>
+      {{ section.short }}
+    </button>
+  </nav>
+
+  <!-- Sections -->
+  <section class="bc-card" *ngFor="let section of sections" [id]="'bc-' + section.id">
+    <div class="bc-card-title">
+      <span class="bc-card-icon"><i [class]="section.icon"></i></span>
+      {{ section.title }}
+    </div>
+
+    <!-- Live preview of the colours being edited -->
+    <div class="bc-theme-preview" *ngIf="section.id === 'theme'" aria-label="Preview">
+      <div class="bc-preview-bar" [style.background]="previewGradient">
+        <img *ngIf="brand.logo(true)" [src]="brand.logo(true)" alt="" />
+        <span>{{ brand.config.app.shortName }}</span>
+      </div>
+      <div class="bc-preview-body">
+        <span class="bc-preview-heading" [style.color]="previewColour('theme.dark')">Site Cameras</span>
+        <span class="bc-preview-chip" [style.color]="previewColour('theme.primary')" [style.border-color]="previewColour('theme.primary')">
+          Live
+        </span>
+        <span class="bc-preview-button" [style.background]="previewColour('theme.primary')">Primary button</span>
+        <span class="bc-preview-link" [style.color]="previewColour('theme.accent')">Accent text</span>
+      </div>
+    </div>
+
+    <div class="bc-grid" [ngClass]="'bc-grid-' + section.id">
+      <div
+        class="bc-field"
+        *ngFor="let setting of settingsBySection[section.id]"
+        [class.bc-field-wide]="setting.type === 'textarea' || setting.type === 'lines'"
+      >
+        <div class="bc-label-row">
+          <label class="bc-label" [for]="setting.key">{{ setting.label }}</label>
+          <button
+            *ngIf="isCustomised(setting) && setting.type !== 'toggle'"
+            type="button"
+            class="bc-reset"
+            title="Go back to the built-in value"
+            [disabled]="busy"
+            (click)="reset(setting)"
+          >
+            <i class="pi pi-replay"></i> Default
+          </button>
+        </div>
+
+        <ng-container [ngSwitch]="setting.type">
+          <!-- Colour: a picker and the code, kept in step -->
+          <div class="bc-input-row" *ngSwitchCase="'color'">
+            <span class="bc-swatch" [style.background]="pickerColour(values[setting.key])">
+              <input
+                type="color"
+                [ngModel]="pickerColour(values[setting.key])"
+                (ngModelChange)="values[setting.key] = $event"
+                [attr.aria-label]="setting.label + ' picker'"
+              />
+            </span>
+            <input pInputText [id]="setting.key" [(ngModel)]="values[setting.key]" placeholder="#0e705b" maxlength="7" />
+            <button
+              *ngxPermissionsOnly="canEdit"
+              pButton
+              type="button"
+              label="Save"
+              class="bc-save"
+              [disabled]="busy || !isChanged(setting)"
+              (click)="save(setting)"
+            ></button>
+          </div>
+
+          <!-- On/off: saved as soon as it is switched -->
+          <div class="bc-toggle-row" *ngSwitchCase="'toggle'">
+            <p-inputSwitch
+              [inputId]="setting.key"
+              [ngModel]="isOn(setting)"
+              (onChange)="toggle(setting, $event.checked)"
+              [disabled]="busy"
+            ></p-inputSwitch>
+            <span class="bc-toggle-state" [class.off]="!isOn(setting)">{{ isOn(setting) ? 'Shown' : 'Hidden' }}</span>
+          </div>
+
+          <!-- Picture: uploading saves straight away -->
+          <div class="bc-image-row" *ngSwitchCase="'image'">
+            <div
+              class="bc-preview"
+              [class.square]="setting.shape === 'square'"
+              [class.dark]="setting.darkPreview"
+            >
+              <img *ngIf="brand.url(values[setting.key]); else noImage" [src]="brand.url(values[setting.key])" [alt]="setting.label" />
+              <ng-template #noImage><span class="bc-none"><i class="pi pi-image"></i>None</span></ng-template>
+            </div>
+
+            <div class="bc-image-actions">
+              <ng-container *ngxPermissionsOnly="canEdit">
+                <input #fileInput type="file" hidden [accept]="accept" (change)="onFileChosen(setting, $event)" />
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-upload"
+                  [label]="uploadingKey === setting.key ? 'Uploading...' : 'Upload'"
+                  class="p-button-outlined bc-upload"
+                  [disabled]="busy"
+                  (click)="fileInput.click()"
+                ></button>
+                <button
+                  *ngIf="values[setting.key]"
+                  type="button"
+                  class="bc-text-btn danger"
+                  [disabled]="busy"
+                  (click)="removeImage(setting)"
+                >
+                  Remove
+                </button>
+              </ng-container>
+              <a
+                *ngIf="brand.url(values[setting.key])"
+                class="bc-text-btn"
+                [href]="brand.url(values[setting.key])"
+                target="_blank"
+                rel="noopener"
+                download
+              >
+                <i class="pi pi-download"></i> Download
+              </a>
+            </div>
+          </div>
+
+          <!-- Text, URL, e-mail, long text and one-per-line lists -->
+          <div class="bc-input-row" *ngSwitchDefault>
+            <textarea
+              *ngIf="setting.type === 'textarea' || setting.type === 'lines'; else singleLine"
+              pInputTextarea
+              [id]="setting.key"
+              [rows]="setting.type === 'lines' ? 4 : 2"
+              [(ngModel)]="values[setting.key]"
+              [placeholder]="setting.placeholder || ''"
+            ></textarea>
+
+            <ng-template #singleLine>
+              <input
+                pInputText
+                [id]="setting.key"
+                [type]="setting.type === 'email' ? 'email' : setting.type === 'url' ? 'url' : 'text'"
+                [(ngModel)]="values[setting.key]"
+                [placeholder]="setting.placeholder || ''"
+              />
+            </ng-template>
+
+            <button
+              *ngxPermissionsOnly="canEdit"
+              pButton
+              type="button"
+              label="Save"
+              class="bc-save"
+              [disabled]="busy || !isChanged(setting)"
+              (click)="save(setting)"
+            ></button>
+          </div>
+        </ng-container>
+
+        <small class="bc-hint">{{ setting.hint }}</small>
+      </div>
+    </div>
+  </section>
+
+  <p class="bc-note">
+    Pictures: PNG, JPG, GIF, WebP, SVG or ICO up to 3 MB, stored in the application database. Changes apply to every page as soon as they are saved;
+    other users see them the next time they open the app. Text can use <code>{{ '{' }}name{{ '}' }}</code>,
+    <code>{{ '{' }}shortName{{ '}' }}</code>, <code>{{ '{' }}portalName{{ '}' }}</code> and <code>{{ '{' }}year{{ '}' }}</code>.
+    <strong>Default</strong> puts a setting back to the built-in Pix-SiteView value.
+  </p>
+</div>

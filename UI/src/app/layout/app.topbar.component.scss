@@ -1,0 +1,384 @@
+/* Top bar: logo and name on the left, a pill page switcher in the middle, actions and the user
+   on the right. Colours come from src/brand-theme.scss, so light/dark mode and the colours
+   saved in Settings > Branding apply on their own. */
+
+.custom-topbar {
+  background: var(--surface-card) !important;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--brand-line);
+  box-shadow: var(--brand-shadow);
+  color: var(--text-color);
+
+  /* Thin logo-gradient line along the bottom edge */
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--brand-gradient);
+    opacity: 0.9;
+  }
+}
+
+/* ---------- Brand ---------- */
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 4px 6px 4px 0;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--brand-focus-ring);
+  }
+}
+
+.brand-logo {
+  height: 40px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-mark {
+  height: 40px;
+  width: 40px;
+  object-fit: contain;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--brand-line);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: var(--brand-heading-font);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--brand-heading);
+  white-space: nowrap;
+}
+
+.brand-portal {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-color-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+/* ---------- Centre pill switcher ---------- */
+
+.topbar-center {
+  display: flex;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+
+.pill-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(var(--brand-primary-rgb), 0.07);
+  border: 1px solid var(--brand-line);
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-color);
+  font-family: var(--brand-heading-font);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+
+  i {
+    font-size: 13px;
+  }
+
+  &:hover {
+    background: var(--brand-hover);
+    color: var(--brand-link);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--brand-focus-ring);
+  }
+
+  &.active {
+    background: var(--brand-gradient);
+    color: #ffffff;
+    box-shadow: 0 4px 12px -4px rgba(var(--brand-primary-rgb), 0.6);
+  }
+}
+
+.pill-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--brand-accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Right side ---------- */
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--brand-heading);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  i {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: var(--brand-hover);
+    color: var(--brand-link);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--brand-focus-ring);
+  }
+
+  &.active {
+    background: var(--brand-tint);
+    color: var(--brand-link);
+  }
+}
+
+.icon-badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--surface-card);
+}
+
+.partner-logo {
+  height: 34px;
+  max-width: 120px;
+  object-fit: contain;
+  margin-left: 6px;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--brand-line);
+  background: var(--surface-card);
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  color: #ffffff;
+  font-family: var(--brand-heading-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-heading);
+  white-space: nowrap;
+}
+
+.user-role {
+  font-size: 10.5px;
+  color: var(--text-color-secondary);
+  white-space: nowrap;
+}
+
+/* ---------- Settings dropdown ---------- */
+
+.settings-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.settings-dropdown {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--surface-overlay);
+  border: 1px solid var(--brand-line);
+  box-shadow: 0 16px 40px -12px rgba(var(--brand-navy-rgb), 0.35);
+  z-index: 1000;
+  animation: dropdown-in 0.14s ease-out;
+}
+
+.dropdown-head {
+  padding: 8px 10px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-color-secondary);
+}
+
+.dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    background: var(--brand-hover);
+    color: var(--brand-link);
+  }
+}
+
+.dropdown-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--brand-tint);
+  color: var(--brand-link);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  i {
+    font-size: 13px;
+  }
+}
+
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media screen and (max-width: 1200px) {
+  .brand-portal {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 1080px) {
+  .user-text,
+  .brand-divider,
+  .brand-text {
+    display: none;
+  }
+  .pill {
+    padding: 0 12px;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .custom-topbar {
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .pill span:not(.pill-badge) {
+    display: none;
+  }
+  .brand-logo {
+    max-width: 96px;
+  }
+}

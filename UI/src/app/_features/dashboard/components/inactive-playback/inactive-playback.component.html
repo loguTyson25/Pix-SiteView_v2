@@ -1,0 +1,165 @@
+
+
+<!-- updated by Sivasankar K on 04/12/2025  for slide view  -->
+ 
+<div class="live-popup">
+
+  <!--  HEADER INFO BAR -->
+  <div class="top-info-bar">
+    <span>Division:</span>
+    <span>District:</span>
+    <span>Tender Reference No:</span>
+    <span>Contractor Company Name:</span>
+    <span>Status:</span>
+  </div>
+
+  <!--  MAIN HEADER -->
+  <header class="cam-header">
+    <button class="close-btn" (click)="goBack()">Back</button>
+
+    <h2>Camera Stream</h2>
+
+    <div class="header-right">
+      <span class="live-dot"></span> playback
+
+
+      <button class="icon-btn" id="pbBtn">PlayBack</button>
+      <button class="icon-btn" id="snapBtn">Photos</button>
+
+    </div>
+  </header>
+
+  <!-- CAMERA AREA -->
+  <div class="camera-area">
+
+    <!-- SLIDER BUTTONS -->
+    <button id="slidePrev" class="slide-arrow left" *ngIf="!isSingleCamera">❮</button>
+
+    <!-- CAMERA GRID -->
+    <div id="cameraGrid" class="grid">
+
+      <div class="cam-box video-wrapper" id="videoWrapper">
+
+  <!-- LIVE IMAGE -->
+  <img id="cam01" />
+  <iframe id="cam01Frame"
+        style="display:none;width:100%;height:100%;border:none;"
+        allowfullscreen>
+</iframe>
+  <!-- PLAYBACK VIDEO -->
+  <video id="cam01Video" controls preload="metadata"></video>
+
+  <!-- Resize handle -->
+  <div class="resize-handle"></div>
+
+</div>
+
+ 
+      <!-- Camera 2 -->
+      <div class="cam-box">
+        <img id="cam02" />
+
+          <iframe id="cam02Frame"
+        style="display:none;width:100%;height:100%;border:none;"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+</iframe>
+        <video id="cam02Video"
+         controls style="display:none;width:100%;height:100%">
+  </video>
+      </div>
+
+      <!-- Camera 3 -->
+      <div class="cam-box">
+        <img id="cam03" />
+            <iframe id="cam03Frame"
+        style="display:none;width:100%;height:100%;border:none;"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+</iframe>
+          <video id="cam03Video"
+         controls style="display:none;width:100%;height:100%">
+  </video>
+      </div>
+
+      <!-- Camera 4 -->
+      <div class="cam-box">
+        <img id="cam04" />
+            <iframe id="cam04Frame"
+        style="display:none;width:100%;height:100%;border:none;"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+</iframe>
+          <video id="cam04Video"
+        controls style="display:none;width:100%;height:100%">
+  </video>
+      </div>
+
+    </div>
+
+    <!-- NEXT SLIDE BUTTON -->
+    <button id="slideNext" class="slide-arrow right" *ngIf="!isSingleCamera">❯</button>
+
+  </div>
+
+
+  <!-- PLAYBACK POPUP -->
+<div id="playbackPopup" class="pb-modal hide">
+
+  <div class="pb-container snapshot-container-ui">
+    <h3>Playback</h3>
+
+<label>From Date & Time</label>
+    <div class="datetime-wrapper">
+  <input type="datetime-local" id="pbFromDateTime">
+  <span class="calendar-icon">📅</span>
+</div>
+<label>To Date & Time</label>
+<div class="datetime-wrapper">
+  <input type="datetime-local" id="pbToDateTime">
+  <span class="calendar-icon">📅</span>
+</div>
+
+    <div class="pb-actions">
+      <button id="pbCancel" class="btn-cancel">Cancel</button>
+      <button id="pbOk" class="btn-ok">Play</button>
+    </div>
+  </div>
+
+</div>
+
+
+
+<!-- SNAPSHOT POPUP -->
+<div id="snapshotPopup" class="pb-modal hide">
+
+  <div class="pb-container snapshot-container-ui">
+    <h3 class="snapshot-title">Photos</h3>
+<label>From Date & Time</label>
+    <div class="datetime-wrapper">
+  <input type="datetime-local" id="snapFromDateTime">
+  <span class="calendar-icon">📅</span>
+</div>
+
+<label>To Date & Time</label>
+    <div class="datetime-wrapper">
+  <input type="datetime-local" id="snapToDateTime">
+  <span class="calendar-icon">📅</span>
+</div>
+
+
+    <label>Count</label>
+    <input type="number" id="snapCount" value="10">
+
+    <div class="pb-actions">
+      <button id="snapCancel" class="btn-cancel">Cancel</button>
+      <button id="snapOk" class="btn-ok">View</button>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+</div>

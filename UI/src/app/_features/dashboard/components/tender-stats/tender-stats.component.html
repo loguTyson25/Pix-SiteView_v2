@@ -1,0 +1,66 @@
+<!-- Work status tiles. Each opens the matching list; colours: logo palette + status tones. -->
+<div class="col-12 md:col-4 xl:col-2">
+  <button type="button" class="stat-tile tone-total" (click)="gotoreports()">
+    <span class="stat-top">
+      <span class="stat-icon"><i class="pi pi-briefcase"></i></span>
+      <span class="stat-label">Total Works</span>
+    </span>
+    <span class="stat-value">{{ (recordCount && recordCount.total_Project) || 0 }}</span>
+    <span class="stat-sub"><i class="pi pi-video"></i>{{ (cameraInstalledCount && cameraInstalledCount.total) || 0 }} cameras installed</span>
+  </button>
+</div>
+
+<div class="col-12 md:col-4 xl:col-2">
+  <button type="button" class="stat-tile tone-notstarted" (click)="Notstarted()">
+    <span class="stat-top">
+      <span class="stat-icon"><i class="pi pi-clock"></i></span>
+      <span class="stat-label">Not Started</span>
+    </span>
+    <span class="stat-value">{{ (recordCount && recordCount.project_Upcoming) || 0 }}</span>
+    <span class="stat-sub"><i class="pi pi-video"></i>{{ (cameraInstalledCount && cameraInstalledCount.notStarted) || 0 }} cameras installed</span>
+  </button>
+</div>
+
+<div class="col-12 md:col-4 xl:col-2">
+  <button type="button" class="stat-tile tone-progress" (click)="Inprogress()">
+    <span class="stat-top">
+      <span class="stat-icon"><i class="pi pi-sync"></i></span>
+      <span class="stat-label">In Progress</span>
+    </span>
+    <span class="stat-value">{{ (recordCount && recordCount.project_OnGoing) || 0 }}</span>
+    <span class="stat-sub"><i class="pi pi-video"></i>{{ (cameraInstalledCount && cameraInstalledCount.inProgress) || 0 }} cameras installed</span>
+  </button>
+</div>
+
+<div class="col-12 md:col-4 xl:col-2">
+  <button type="button" class="stat-tile tone-slow" (click)="slowprogress()">
+    <span class="stat-top">
+      <span class="stat-icon"><i class="pi pi-hourglass"></i></span>
+      <span class="stat-label">Slow Progress</span>
+    </span>
+    <span class="stat-value">{{ (recordCount && recordCount.project_Slowprogress) || 0 }}</span>
+    <span class="stat-sub"><i class="pi pi-video"></i>{{ (cameraInstalledCount && cameraInstalledCount.slowProgress) || 0 }} cameras installed</span>
+  </button>
+</div>
+
+<div class="col-12 md:col-4 xl:col-2">
+  <button type="button" class="stat-tile tone-stilled" (click)="onHold()">
+    <span class="stat-top">
+      <span class="stat-icon"><i class="pi pi-pause"></i></span>
+      <span class="stat-label">Started but Stilled</span>
+    </span>
+    <span class="stat-value">{{ (recordCount && recordCount.project_OnHold) || 0 }}</span>
+    <span class="stat-sub"><i class="pi pi-video"></i>{{ (cameraInstalledCount && cameraInstalledCount.startedButStilled) || 0 }} cameras installed</span>
+  </button>
+</div>
+
+<div class="col-12 md:col-4 xl:col-2">
+  <button type="button" class="stat-tile tone-completed" (click)="Completed()">
+    <span class="stat-top">
+      <span class="stat-icon"><i class="pi pi-check-circle"></i></span>
+      <span class="stat-label">Completed</span>
+    </span>
+    <span class="stat-value">{{ (recordCount && recordCount.project_Finished) || 0 }}</span>
+    <span class="stat-sub"><i class="pi pi-video"></i>{{ (cameraInstalledCount && cameraInstalledCount.completed) || 0 }} cameras installed</span>
+  </button>
+</div>

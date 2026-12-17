@@ -1,0 +1,564 @@
+/* =====================================================================
+   BRAND THEME (Pix-SiteView / Pixous logo colours)
+
+   The logo's colours as CSS variables, applied over the PrimeNG Lara teal themes
+   (assets/layout/styles/theme/lara-{light,dark}-teal, switched by ThemeService).
+   Loaded after styles.scss (angular.json "styles"), so it wins over both.
+
+   The values below are the defaults. BrandingService overwrites --brand-primary,
+   --brand-navy, --brand-accent and the shades made from them (on <html>) with
+   the colours saved in Settings > Branding > Theme Colours. Rules that differ in
+   dark mode use the semantic tokens (--brand-link, --brand-tint, ...), which
+   body.theme-dark redefines in terms of those variables.
+   ===================================================================== */
+
+:root {
+  /* Logo colours */
+  --brand-navy: #0a3553;            /* wordmark */
+  --brand-navy-rgb: 10, 53, 83;
+  --brand-navy-light: #b6c2cb;
+  --brand-primary: #0e705b;         /* outer dots: buttons, links, highlights */
+  --brand-primary-rgb: 14, 112, 91;
+  --brand-primary-dark: #0b5a49;    /* hover / pressed */
+  --brand-primary-light: #79b3a6;   /* text on dark surfaces */
+  --brand-primary-soft: #e7f1ef;    /* light tint */
+  --brand-accent: #529040;          /* green dots */
+  --brand-accent-rgb: 82, 144, 64;
+  --brand-accent-strong: #467a36;
+  --brand-accent-light: #97bc8c;
+  --brand-leaf: #86c043;
+  --brand-lime: #bbd755;            /* inner dots */
+  --brand-grey: #6d6e71;            /* "TECHNOLOGIES" */
+
+  --brand-gradient: linear-gradient(120deg, var(--brand-navy) 0%, var(--brand-primary) 62%, var(--brand-accent) 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(var(--brand-primary-rgb), 0.10), rgba(var(--brand-accent-rgb), 0.06));
+  --brand-heading-font: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Semantic tokens (light mode) */
+  --brand-link: var(--brand-primary);
+  --brand-heading: var(--brand-navy);
+  --brand-tint: var(--brand-primary-soft);
+  --brand-tint-text: var(--brand-primary-dark);
+  --brand-hover: rgba(var(--brand-primary-rgb), 0.07);
+  --brand-line: #dbe5e2;
+  --brand-focus-ring: 0 0 0 0.2rem rgba(var(--brand-primary-rgb), 0.22);
+  --brand-shadow: 0 1px 2px rgba(var(--brand-navy-rgb), 0.06), 0 6px 20px -8px rgba(var(--brand-navy-rgb), 0.18);
+
+  /* PrimeNG's own variables, used by parts of the themes and the layout. */
+  --primary-color: var(--brand-primary);
+  --primary-color-text: #ffffff;
+  --highlight-bg: var(--brand-tint);
+  --highlight-text-color: var(--brand-tint-text);
+  --focus-ring: var(--brand-focus-ring);
+}
+
+body.theme-dark {
+  --brand-link: var(--brand-primary-light);
+  --brand-heading: #e8eef2;
+  --brand-tint: rgba(var(--brand-primary-rgb), 0.24);
+  --brand-tint-text: #d5ece6;
+  --brand-hover: rgba(var(--brand-primary-rgb), 0.18);
+  --brand-line: rgba(255, 255, 255, 0.1);
+  --brand-focus-ring: 0 0 0 0.2rem rgba(var(--brand-primary-rgb), 0.45);
+  --brand-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+
+  --primary-color: var(--brand-primary-light);
+  --primary-color-text: #ffffff;
+}
+
+::selection {
+  background: rgba(var(--brand-primary-rgb), 0.22);
+}
+
+a {
+  color: var(--brand-link);
+}
+
+/* ---------- Buttons ---------- */
+
+.p-button {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.p-button:enabled:hover,
+.p-button:not(button):not(a):not(.p-disabled):hover {
+  background: var(--brand-primary-dark);
+  border-color: var(--brand-primary-dark);
+  color: #ffffff;
+}
+
+.p-button:enabled:active {
+  background: var(--brand-primary-dark);
+  border-color: var(--brand-primary-dark);
+}
+
+.p-button:focus {
+  box-shadow: var(--brand-focus-ring);
+}
+
+.p-button.p-button-outlined {
+  background: transparent;
+  color: var(--brand-link);
+  border-color: var(--brand-link);
+}
+
+.p-button.p-button-outlined:enabled:hover {
+  background: var(--brand-hover);
+  color: var(--brand-link);
+  border-color: var(--brand-link);
+}
+
+.p-button.p-button-text {
+  background: transparent;
+  color: var(--brand-link);
+  border-color: transparent;
+}
+
+.p-button.p-button-text:enabled:hover {
+  background: var(--brand-hover);
+  color: var(--brand-link);
+  border-color: transparent;
+}
+
+.p-button.p-button-link {
+  color: var(--brand-link);
+}
+
+/* ---------- Inputs ---------- */
+
+.p-inputtext:enabled:hover,
+.p-dropdown:not(.p-disabled):hover,
+.p-multiselect:not(.p-disabled):hover,
+.p-calendar:not(.p-disabled) .p-inputtext:hover,
+.p-autocomplete .p-inputtext:enabled:hover {
+  border-color: var(--brand-primary);
+}
+
+.p-inputtext:enabled:focus,
+.p-dropdown:not(.p-disabled).p-focus,
+.p-multiselect:not(.p-disabled).p-focus,
+.p-autocomplete.p-focus .p-inputtext {
+  border-color: var(--brand-primary);
+  box-shadow: var(--brand-focus-ring);
+}
+
+.p-checkbox .p-checkbox-box.p-highlight,
+.p-radiobutton .p-radiobutton-box.p-highlight {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.p-checkbox .p-checkbox-box.p-highlight .p-checkbox-icon,
+.p-radiobutton .p-radiobutton-box.p-highlight .p-radiobutton-icon {
+  color: #ffffff;
+}
+
+.p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-highlight:hover,
+.p-radiobutton .p-radiobutton-box:not(.p-disabled).p-highlight:hover {
+  background: var(--brand-primary-dark);
+  border-color: var(--brand-primary-dark);
+}
+
+.p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box:hover,
+.p-radiobutton .p-radiobutton-box:not(.p-disabled):not(.p-highlight):hover {
+  border-color: var(--brand-primary);
+}
+
+.p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-focus,
+.p-radiobutton .p-radiobutton-box:not(.p-disabled).p-focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--brand-focus-ring);
+}
+
+.p-inputswitch.p-inputswitch-checked .p-inputswitch-slider,
+.p-inputswitch.p-inputswitch-checked:not(.p-disabled):hover .p-inputswitch-slider {
+  background: var(--brand-primary);
+}
+
+.p-inputswitch.p-inputswitch-checked .p-inputswitch-slider:before {
+  background: #ffffff;
+}
+
+.p-inputswitch.p-focus .p-inputswitch-slider {
+  box-shadow: var(--brand-focus-ring);
+}
+
+/* ---------- Selected items in lists, menus and pickers ---------- */
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight,
+.p-multiselect-panel .p-multiselect-items .p-multiselect-item.p-highlight,
+.p-listbox .p-listbox-list .p-listbox-item.p-highlight,
+.p-autocomplete-panel .p-autocomplete-items .p-autocomplete-item.p-highlight,
+.p-datepicker table td > span.p-highlight,
+.p-datepicker .p-monthpicker .p-monthpicker-month.p-highlight,
+.p-datepicker .p-yearpicker .p-yearpicker-year.p-highlight {
+  background: var(--brand-tint);
+  color: var(--brand-tint-text);
+}
+
+.p-datepicker table td.p-datepicker-today > span {
+  background: rgba(var(--brand-primary-rgb), 0.14);
+  color: var(--brand-heading);
+}
+
+.p-selectbutton .p-button.p-highlight,
+.p-togglebutton.p-button.p-highlight {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.p-menu .p-menuitem > .p-menuitem-content .p-menuitem-link:focus,
+.p-menu .p-menuitem.p-focus > .p-menuitem-content {
+  background: var(--brand-tint);
+}
+
+/* ---------- Tabs, steps, tables, paging ---------- */
+
+.p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+  color: var(--brand-link);
+  border-color: var(--brand-link);
+}
+
+.p-tabview .p-tabview-ink-bar {
+  background: var(--brand-primary);
+}
+
+.p-steps .p-steps-item.p-highlight .p-steps-number {
+  background: var(--brand-tint);
+  color: var(--brand-tint-text);
+}
+
+.p-datatable .p-sortable-column.p-highlight,
+.p-datatable .p-sortable-column.p-highlight .p-sortable-column-icon,
+.p-datatable .p-sortable-column.p-highlight:not(.p-sortable-disabled):hover .p-sortable-column-icon {
+  color: var(--brand-link);
+}
+
+.p-datatable .p-sortable-column .p-sortable-column-badge {
+  background: var(--brand-tint);
+  color: var(--brand-tint-text);
+}
+
+.p-datatable .p-datatable-tbody > tr.p-highlight {
+  background: var(--brand-tint);
+  color: var(--brand-tint-text);
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+  background: var(--brand-tint);
+  border-color: var(--brand-tint);
+  color: var(--brand-tint-text);
+}
+
+.p-breadcrumb ul li .p-menuitem-link .p-menuitem-text,
+.p-breadcrumb ul li .p-menuitem-link .p-menuitem-icon {
+  color: var(--brand-link);
+}
+
+/* ---------- Progress ---------- */
+
+.p-progressbar .p-progressbar-value {
+  background: var(--brand-primary);
+}
+
+/* The spinner cycles through the logo colours instead of PrimeNG's red/blue/green/yellow. */
+@keyframes p-progress-spinner-color {
+  100%,
+  0% {
+    stroke: var(--brand-primary);
+  }
+  40% {
+    stroke: var(--brand-navy);
+  }
+  66% {
+    stroke: var(--brand-accent);
+  }
+  80%,
+  90% {
+    stroke: var(--brand-lime);
+  }
+}
+
+/* ---------- Tags and badges with no colour of their own ---------- */
+
+.p-tag:not(.p-tag-success):not(.p-tag-info):not(.p-tag-warning):not(.p-tag-danger),
+.p-badge:not(.p-badge-success):not(.p-badge-info):not(.p-badge-warning):not(.p-badge-danger):not(.p-badge-secondary) {
+  background: var(--brand-primary);
+  color: #ffffff;
+}
+
+/* ---------- Status variants in logo colours ----------
+   success = logo green, info = teal, help = navy, secondary = logo grey.
+   danger (red) and warning (amber) keep their meaning, so problems stay visible. */
+
+.p-button.p-button-success,
+.p-buttonset.p-button-success > .p-button,
+.p-splitbutton.p-button-success > .p-button {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #ffffff;
+}
+.p-button.p-button-success:enabled:hover,
+.p-buttonset.p-button-success > .p-button:enabled:hover {
+  background: var(--brand-accent-strong);
+  border-color: var(--brand-accent-strong);
+}
+.p-button.p-button-success.p-button-outlined,
+.p-button.p-button-success.p-button-text {
+  background: transparent;
+  color: var(--brand-accent);
+}
+.p-button.p-button-success.p-button-outlined {
+  border-color: var(--brand-accent);
+}
+
+.p-button.p-button-info,
+.p-buttonset.p-button-info > .p-button,
+.p-splitbutton.p-button-info > .p-button {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+.p-button.p-button-info:enabled:hover,
+.p-buttonset.p-button-info > .p-button:enabled:hover {
+  background: var(--brand-primary-dark);
+  border-color: var(--brand-primary-dark);
+}
+.p-button.p-button-info.p-button-outlined,
+.p-button.p-button-info.p-button-text {
+  background: transparent;
+  color: var(--brand-link);
+}
+.p-button.p-button-info.p-button-outlined {
+  border-color: var(--brand-link);
+}
+
+.p-button.p-button-help,
+.p-buttonset.p-button-help > .p-button,
+.p-splitbutton.p-button-help > .p-button {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #ffffff;
+}
+.p-button.p-button-help:enabled:hover,
+.p-buttonset.p-button-help > .p-button:enabled:hover {
+  background: var(--brand-primary-dark);
+  border-color: var(--brand-primary-dark);
+}
+.p-button.p-button-help.p-button-outlined,
+.p-button.p-button-help.p-button-text {
+  background: transparent;
+  color: var(--brand-heading);
+}
+.p-button.p-button-help.p-button-outlined {
+  border-color: var(--brand-heading);
+}
+
+.p-button.p-button-secondary,
+.p-buttonset.p-button-secondary > .p-button,
+.p-splitbutton.p-button-secondary > .p-button {
+  background: var(--brand-grey);
+  border-color: var(--brand-grey);
+  color: #ffffff;
+}
+.p-button.p-button-secondary:enabled:hover {
+  background: #57585b;
+  border-color: #57585b;
+}
+.p-button.p-button-secondary.p-button-outlined,
+.p-button.p-button-secondary.p-button-text {
+  background: transparent;
+  color: var(--brand-grey);
+}
+.p-button.p-button-secondary.p-button-outlined {
+  border-color: var(--brand-grey);
+}
+
+.p-tag.p-tag-success,
+.p-badge.p-badge-success {
+  background: var(--brand-accent);
+}
+.p-tag.p-tag-info,
+.p-badge.p-badge-info {
+  background: var(--brand-primary);
+}
+.p-badge.p-badge-secondary {
+  background: var(--brand-grey);
+}
+
+/* ---------- Toasts and messages ---------- */
+
+.p-toast .p-toast-message.p-toast-message-success,
+.p-message.p-message-success,
+.p-inline-message.p-inline-message-success {
+  background: #eef6e8;
+  border-color: var(--brand-accent);
+  color: var(--brand-accent-strong);
+}
+.p-toast .p-toast-message.p-toast-message-success .p-toast-message-icon,
+.p-toast .p-toast-message.p-toast-message-success .p-toast-icon-close,
+.p-message.p-message-success .p-message-icon,
+.p-message.p-message-success .p-message-close,
+.p-inline-message.p-inline-message-success .p-inline-message-icon {
+  color: var(--brand-accent-strong);
+}
+
+.p-toast .p-toast-message.p-toast-message-info,
+.p-message.p-message-info,
+.p-inline-message.p-inline-message-info {
+  background: var(--brand-primary-soft);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary-dark);
+}
+.p-toast .p-toast-message.p-toast-message-info .p-toast-message-icon,
+.p-toast .p-toast-message.p-toast-message-info .p-toast-icon-close,
+.p-message.p-message-info .p-message-icon,
+.p-message.p-message-info .p-message-close,
+.p-inline-message.p-inline-message-info .p-inline-message-icon {
+  color: var(--brand-primary-dark);
+}
+
+/* ---------- Page headings and cards ---------- */
+
+.layout-main h1,
+.layout-main h2,
+.layout-main h3,
+.layout-main h4,
+.layout-main h5 {
+  color: var(--brand-heading);
+  font-family: var(--brand-heading-font);
+}
+
+.layout-main .card {
+  border-radius: 14px;
+}
+
+/* Thin brand-coloured scrollbars (WebKit/Chromium; Firefox uses scrollbar-color). */
+html {
+  scrollbar-color: rgba(var(--brand-primary-rgb), 0.45) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--brand-primary-rgb), 0.4);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--brand-primary-rgb), 0.65);
+  background-clip: content-box;
+}
+
+/* ---------- Status pages (404, access denied, error) ---------- */
+
+.status-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 16px;
+  font-family: var(--brand-heading-font);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(var(--brand-primary-rgb), 0.12), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(var(--brand-accent-rgb), 0.12), transparent 40%),
+    #f5f8f7;
+}
+
+.status-card {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 32px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(var(--brand-navy-rgb), 0.08);
+  box-shadow: 0 30px 60px -28px rgba(var(--brand-navy-rgb), 0.35);
+
+  h1 {
+    margin: 6px 0 8px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--brand-navy);
+  }
+
+  p {
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #5d6a73;
+  }
+}
+
+.status-logo {
+  height: 44px;
+  max-width: 180px;
+  object-fit: contain;
+  margin-bottom: 26px;
+}
+
+.status-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+
+  i {
+    font-size: 24px;
+  }
+
+  &.warn {
+    background: #fdf1e1;
+    color: #c4761b;
+  }
+
+  &.danger {
+    background: #fdecec;
+    color: #c53030;
+  }
+}
+
+.status-code {
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+}
+
+.status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: var(--brand-gradient);
+  color: #ffffff !important;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 22px -12px rgba(var(--brand-primary-rgb), 0.9);
+
+  &:hover {
+    filter: brightness(1.06);
+  }
+}
+
+.status-foot {
+  font-size: 12px;
+  color: #6a7780;
+}

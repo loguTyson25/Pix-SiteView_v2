@@ -1,0 +1,80 @@
+C:\PixousProjects\TIME\TIME_API\Model\bin\Debug\net6.0\Model.deps.json
+C:\PixousProjects\TIME\TIME_API\Model\bin\Debug\net6.0\Model.dll
+C:\PixousProjects\TIME\TIME_API\Model\bin\Debug\net6.0\Model.pdb
+C:\PixousProjects\TIME\TIME_API\Model\obj\Debug\net6.0\Model.csproj.AssemblyReference.cache
+C:\PixousProjects\TIME\TIME_API\Model\obj\Debug\net6.0\Model.GeneratedMSBuildEditorConfig.editorconfig
+C:\PixousProjects\TIME\TIME_API\Model\obj\Debug\net6.0\Model.AssemblyInfoInputs.cache
+C:\PixousProjects\TIME\TIME_API\Model\obj\Debug\net6.0\Model.AssemblyInfo.cs
+C:\PixousProjects\TIME\TIME_API\Model\obj\Debug\net6.0\Model.csproj.CoreCompileInputs.cache
+C:\PixousProjects\TIME\TIME_API\Model\obj\Debug\net6.0\Model.sourcelink.json
+C:\PixousProjects\TIME\TIME_API\Model\obj\Debug\net6.0\Model.dll
+C:\PixousProjects\TIME\TIME_API\Model\obj\Debug\net6.0\refint\Model.dll
+C:\PixousProjects\TIME\TIME_API\Model\obj\Debug\net6.0\Model.pdb
+C:\PixousProjects\TIME\TIME_API\Model\obj\Debug\net6.0\ref\Model.dll
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\bin\Debug\net6.0\Model.deps.json
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\bin\Debug\net6.0\Model.dll
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\bin\Debug\net6.0\Model.pdb
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.csproj.AssemblyReference.cache
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.AssemblyInfoInputs.cache
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.AssemblyInfo.cs
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.csproj.CoreCompileInputs.cache
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.sourcelink.json
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.dll
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\refint\Model.dll
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.pdb
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\ref\Model.dll
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\bin\Debug\net6.0\Model.deps.json
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\bin\Debug\net6.0\Model.dll
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\bin\Debug\net6.0\Model.pdb
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.csproj.AssemblyReference.cache
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.AssemblyInfoInputs.cache
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.AssemblyInfo.cs
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.csproj.CoreCompileInputs.cache
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.sourcelink.json
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.dll
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\refint\Model.dll
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.pdb
+C:\Users\ranji\Downloads\New Time.Live\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\ref\Model.dll
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\bin\Debug\net6.0\Model.deps.json
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\bin\Debug\net6.0\Model.dll
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\bin\Debug\net6.0\Model.pdb
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.csproj.AssemblyReference.cache
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.GeneratedMSBuildEditorConfig.editorconfig
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.AssemblyInfoInputs.cache
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.AssemblyInfo.cs
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.csproj.CoreCompileInputs.cache
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.sourcelink.json
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.dll
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\refint\Model.dll
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\Model.pdb
+E:\TIME_API SRC-Main-Code(11-09-25)\TIME_API SRC-Main-Code(23-07-2025)\TIME_API\Model\obj\Debug\net6.0\ref\Model.dll
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\bin\Debug\net6.0\Model.deps.json
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\bin\Debug\net6.0\Model.dll
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\bin\Debug\net6.0\Model.pdb
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\obj\Debug\net6.0\Model.csproj.AssemblyReference.cache
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\obj\Debug\net6.0\Model.GeneratedMSBuildEditorConfig.editorconfig
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\obj\Debug\net6.0\Model.AssemblyInfoInputs.cache
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\obj\Debug\net6.0\Model.AssemblyInfo.cs
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\obj\Debug\net6.0\Model.csproj.CoreCompileInputs.cache
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\obj\Debug\net6.0\Model.sourcelink.json
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\obj\Debug\net6.0\Model.dll
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\obj\Debug\net6.0\refint\Model.dll
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\obj\Debug\net6.0\Model.pdb
+C:\PixousProjects\PixousGit-TIME\TIME-WEB\API\Model\obj\Debug\net6.0\ref\Model.dll
+C:\Users\rsant\AppData\Local\Temp\claude\2cee2576771cba49\eb938b3e-47d6-4b9f-9bef-52a7d679fad6\scratchpad\apibuild\Model.deps.json
+C:\Users\rsant\AppData\Local\Temp\claude\2cee2576771cba49\eb938b3e-47d6-4b9f-9bef-52a7d679fad6\scratchpad\apibuild\Model.dll
+C:\Users\rsant\AppData\Local\Temp\claude\2cee2576771cba49\eb938b3e-47d6-4b9f-9bef-52a7d679fad6\scratchpad\apibuild\Model.pdb
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\bin\Debug\net6.0\Model.deps.json
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\bin\Debug\net6.0\Model.dll
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\bin\Debug\net6.0\Model.pdb
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\obj\Debug\net6.0\Model.csproj.AssemblyReference.cache
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\obj\Debug\net6.0\Model.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\obj\Debug\net6.0\Model.AssemblyInfoInputs.cache
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\obj\Debug\net6.0\Model.AssemblyInfo.cs
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\obj\Debug\net6.0\Model.csproj.CoreCompileInputs.cache
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\obj\Debug\net6.0\Model.dll
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\obj\Debug\net6.0\refint\Model.dll
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\obj\Debug\net6.0\Model.pdb
+C:\Users\rsant\Downloads\time_streamingDashboard-main (1)\time_streamingDashboard-main\API\Model\obj\Debug\net6.0\ref\Model.dll

@@ -1,0 +1,162 @@
+.card{
+  background: var(--cmp-bg);
+  border: 1px solid var(--cmp-border);
+  color: var(--cmp-chip-text);
+}
+
+/* =====================================================
+   COMPONENT THEME TOKENS (SCOPED)
+===================================================== */
+
+/* LIGHT THEME */
+:host-context(body.theme-light) {
+  --cmp-bg: #ffffff;
+  --cmp-border: #d1d5db;
+
+  --cmp-text-primary: #111827;
+  --cmp-text-label: #374151;
+  --cmp-text-placeholder: #9ca3af;
+  --cmp-error: #ef4444;
+}
+
+/* DARK THEME */
+:host-context(body.theme-dark) {
+  --cmp-bg: #0f172a;
+  --cmp-border: #334155;
+
+  --cmp-text-primary: #f9fafb;
+  --cmp-text-label: #cbd5f5;
+  --cmp-text-placeholder: #94a3b8;
+  --cmp-error: #f87171;
+}
+
+/* =====================================================
+   COMPONENT FORM STYLES
+===================================================== */
+
+::ng-deep .wisthspan > span {
+  width: 150px;
+}
+/* LABEL */
+label {
+  color: var(--cmp-text-label);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+/* INPUT */
+.p-inputtext,
+input.p-inputtext {
+  background: var(--cmp-bg);
+  color: var(--cmp-text-primary);
+  border: 1px solid var(--cmp-border);
+}
+
+/* PLACEHOLDER */
+.p-inputtext::placeholder {
+  color: var(--cmp-text-placeholder);
+}
+
+
+.p-dropdown,
+.p-multiselect {
+  background: var(--cmp-bg);
+  color: var(--cmp-text-primary);
+  border: 1px solid var(--cmp-border);
+}
+
+.p-password input {
+  background: var(--cmp-bg);
+  color: var(--cmp-text-primary);
+}
+
+
+/* MULTISELECT CONTAINER */
+::ng-deep .p-multiselect {
+  background: var(--cmp-bg);
+  border: 1px solid var(--cmp-border);
+}
+
+/* SELECTED TEXT */
+::ng-deep .p-multiselect-label {
+  color: var(--cmp-text-primary);
+}
+
+/* SELECTED CHIPS */
+::ng-deep .p-multiselect-token {
+  background: var(--cmp-chip-bg);
+  color: var(--cmp-chip-text);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* CHIP REMOVE ICON */
+::ng-deep .p-multiselect-token-icon {
+  color: var(--cmp-chip-text);
+}
+
+/* PANEL */
+::ng-deep .p-multiselect-panel {
+  background: var(--cmp-bg);
+  border: 1px solid var(--cmp-border);
+}
+
+/* PANEL ITEMS */
+::ng-deep .p-multiselect-item {
+  color: var(--cmp-text-primary);
+}
+
+/* PANEL HOVER */
+::ng-deep .p-multiselect-item:hover {
+  background: rgba(var(--brand-primary-rgb), 0.15);
+}
+
+
+::ng-deep .p-dropdown {
+  background: var(--cmp-bg);
+  border: 1px solid var(--cmp-border);
+}
+
+::ng-deep .p-dropdown-label {
+  color: var(--cmp-text-primary);
+}
+
+::ng-deep .p-dropdown-panel {
+  background: var(--cmp-bg);
+}
+::ng-deep .two-value-time .p-hour-picker,
+::ng-deep .two-value-time .p-separator:first-of-type {
+  display: none !important;
+}
+
+
+
+/* Password wrapper */
+::ng-deep .p-password {
+  background: var(--cmp-bg);
+  border-radius: 6px;
+}
+
+/* Password input */
+::ng-deep .p-password input {
+  background: var(--cmp-bg);
+  color: var(--cmp-text-primary);
+  border: 1px solid var(--cmp-border);
+}
+
+/* Eye icon button */
+::ng-deep .p-password .p-password-toggle-icon {
+  color: var(--cmp-text-placeholder);
+}
+
+/* Hover */
+::ng-deep .p-password .p-password-toggle-icon:hover {
+  color: var(--cmp-text-primary);
+}
+
+
+::ng-deep .p-calendar .p-inputtext {
+  background: var(--cmp-bg);
+  border: 1px solid var(--cmp-border);
+}

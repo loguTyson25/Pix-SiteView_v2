@@ -1,0 +1,176 @@
+<!-- FILTER SIDE PANEL -->
+
+  <!-- <div class="filter-overlay" *ngIf="showFilter" (click)="onOverlayClick($event)">
+
+
+  <div class="filter-panel" (click)="$event.stopPropagation()"> -->
+    <div class="filter-overlay" *ngIf="showFilter" (click)="closeFilter()">
+
+  <div class="filter-panel" (click)="onPanelClick($event)">
+
+    <span class="filter-title">Apply filter</span>
+
+    <!-- Header -->
+    <div class="filter-header">
+      <button class="close-btn" (click)="closeFilter()">
+        <i class="bi bi-arrow-left"></i>
+      </button>
+
+      <div class="search-wrapper">
+        <i class="pi pi-search search-icon"></i>
+        <input type="text"
+               placeholder="Search Keyword"
+               [(ngModel)]="globalSearch_string"
+               (keyup.enter)="onSearchEnter()" />
+      </div>
+
+      <button class="clear-btn" (click)="clearAllFilters()">
+        <i class="pi pi-times"></i> Clear
+      </button>
+    </div>
+
+    <!-- Division -->
+    <label>Division</label>
+    <p-multiSelect
+      #divisionMS
+      [options]="divisionList"
+      optionLabel="divisionName"
+      optionValue="division"
+      [(ngModel)]="divisionIds"
+      (onChange)="onDivisionChangeMulti()"
+     (onClick)="closeOtherMultiSelects(divisionMS)"
+     (click)="$event.stopPropagation()"
+      (onClear)="onDivisionClear()"
+      [showClear]="true"
+      placeholder="Select Division"
+      [filter]="true"
+      class="dropdown-like">
+    </p-multiSelect>
+
+    <!-- District -->
+    <label>District</label>
+    <p-multiSelect
+      #districtMS
+      [options]="districtList"
+      optionLabel="districtName"
+      optionValue="district"
+      [(ngModel)]="districtIds"
+      (onChange)="onDistrictChangeMulti()"
+      (onClick)="closeOtherMultiSelects(districtMS)"
+      (click)="$event.stopPropagation()"
+       (onClear)="onDistrictClear()"
+      [showClear]="true"
+      placeholder="Select District"
+      [filter]="true"
+      class="dropdown-like">
+    </p-multiSelect>
+
+    <!-- Work Type -->
+    <label>Work Type</label>
+    <p-multiSelect
+      #categoryMS
+      [options]="WorkCategoryList"
+      optionLabel="mainCategory"
+      optionValue="mainCategory"
+      [(ngModel)]="categories"
+      (onChange)="onWorkCategoryMulti()"
+     (onClick)="closeOtherMultiSelects(categoryMS)"
+     (click)="$event.stopPropagation()"
+      (onClear)="onCategoryClear()"
+      [showClear]="true"
+      placeholder="Select Work Type"
+      [filter]="true"
+      class="dropdown-like">
+    </p-multiSelect>
+
+    <!-- Sub Work Type -->
+    <label>Sub Work Type</label>
+    <p-multiSelect
+      #subCategoryMS
+      [options]="subCategoryList"
+      optionLabel="subcategory"
+      optionValue="subcategory"
+      [(ngModel)]="subcategories"
+      (onChange)="onSubCategoryMulti()"
+     (onClick)="closeOtherMultiSelects(subCategoryMS)"
+     (click)="$event.stopPropagation()"
+      (onClear)="onSubCategoryClear()"
+       [showClear]="true"
+      placeholder="Select Sub Work Type"
+      [filter]="true"
+      class="dropdown-like">
+    </p-multiSelect>
+
+    <!-- Work Status -->
+    <label>Work Status</label>
+    <p-multiSelect
+      #statusMS
+      [options]="workStatusList"
+      optionLabel="workStatus"
+      optionValue="workStatus"
+      [(ngModel)]="workStatuses"
+      (onChange)="onWorkStatusMulti()"
+     (onClick)="closeOtherMultiSelects(statusMS)"
+     (click)="$event.stopPropagation()"
+      (onClear)="onWorkStatusClear()"
+       [showClear]="true"
+      placeholder="Select Work Status"
+      [filter]="true"
+      class="dropdown-like">
+    </p-multiSelect>
+
+    <!-- Tender -->
+    <label>Tender Reference Number</label>
+    <p-multiSelect
+      #tenderMS
+      [options]="TenderNumberList"
+      optionLabel="tenderNumber"
+      optionValue="tenderNumber"
+      [(ngModel)]="tenderNumbers"
+      (onChange)="ontenderNumberChangeMulti()"
+      (onClick)="closeOtherMultiSelects(tenderMS)"
+      (click)="$event.stopPropagation()"
+        (onClear)="onTenderClear()"
+       [showClear]="true"
+      placeholder="Select Tender Reference Number"
+      [filter]="true"
+      class="dropdown-like">
+    </p-multiSelect>
+
+    <label> Contractor Company Name</label>
+    <p-multiSelect
+      #contractorMs
+      [options]="contractorCompanyNameList"
+      optionLabel="contractorCompanyName"
+      optionValue="contractorCompanyName"
+      [(ngModel)]="contractorCompanyNames"
+      (onChange)="onloadCompanyNameChangeMulti()"
+      (onClick)="closeOtherMultiSelects(contractorMs)"
+      (click)="$event.stopPropagation()"
+        (onClear)="onContractorNameClear()"
+       [showClear]="true"
+      placeholder="Select Contractor Company Name"
+      [filter]="true"
+      class="dropdown-like">
+    </p-multiSelect>
+
+    <!-- Camera Status -->
+<!-- <label>Camera Status</label>
+<p-multiSelect
+  #statusTypeMS
+  [options]="statusTypeOptions"
+  optionLabel="label"
+  optionValue="value"
+  [(ngModel)]="statusTypes"
+  (onChange)="onStatusTypeChange()"
+  (onClick)="closeOtherMultiSelects(statusTypeMS)"
+  (click)="$event.stopPropagation()"
+   (onClear)="onCamerastatusClear()"
+  [showClear]="true"
+  placeholder="Select Status"
+  class="dropdown-like">
+</p-multiSelect> -->
+
+
+  </div>
+</div>

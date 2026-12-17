@@ -1,0 +1,11 @@
+<div class="status-page">
+    <div class="status-card">
+        <img *ngIf="brand.logo(false)" class="status-logo" [src]="brand.logo(false)" [alt]="brand.config.app.shortName" />
+        <span class="status-icon danger"><i class="pi pi-exclamation-triangle"></i></span>
+        <span class="status-code">Error</span>
+        <h1>Something went wrong</h1>
+        <p>The requested resource is not available. Please try again in a moment.</p>
+        <a class="status-btn" [routerLink]="['/']"><i class="pi pi-arrow-left"></i> Go to Dashboard</a>
+    </div>
+    <span class="status-foot" [innerHTML]="brand.config.footer.copyright"></span>
+</div>

@@ -1,0 +1,145 @@
+<div class="auth-page">
+  <p-toast key="tst" position="top-center"></p-toast>
+
+  <div class="auth-shell">
+    <div class="auth-card">
+      <!-- Brand panel (Settings > Branding > Login Page) -->
+      <aside
+        class="auth-brand"
+        [class.has-photo]="!!brand.url(brand.config.login.background)"
+        [style.background-image]="brand.url(brand.config.login.background) ? 'url(' + brand.url(brand.config.login.background) + ')' : null"
+      >
+        <span class="brand-glow" aria-hidden="true"></span>
+        <img
+          *ngIf="brand.url(brand.config.assets.appLogo)"
+          class="brand-orbit"
+          [src]="brand.url(brand.config.assets.appLogo)"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <a class="brand-top" [href]="brand.config.app.websiteUrl" target="_blank" rel="noopener">
+          <img *ngIf="brand.logo(true)" [src]="brand.logo(true)" [alt]="brand.config.app.shortName" />
+        </a>
+
+        <div class="brand-body">
+          <span class="brand-chip">
+            <span class="live-dot" aria-hidden="true"></span>
+            {{ brand.config.app.shortName }}
+          </span>
+          <h2>{{ brand.config.login.panelHeadline }}</h2>
+          <p *ngIf="brand.config.login.panelText">{{ brand.config.login.panelText }}</p>
+
+          <ul class="brand-points" *ngIf="brand.config.sections.showLoginHighlights && brand.config.login.highlights.length">
+            <li *ngFor="let point of brand.config.login.highlights">
+              <span class="point-icon"><i class="pi pi-check"></i></span>
+              {{ point }}
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Sign-in form -->
+      <main class="auth-form">
+        <img *ngIf="brand.logo(false)" class="form-logo" [src]="brand.logo(false)" [alt]="brand.config.app.shortName" />
+
+        <div class="form-head">
+          <span class="eyebrow">{{ brand.config.app.portalName }}</span>
+          <h1>{{ brand.config.login.welcomeTitle }}</h1>
+          <p>{{ brand.config.login.welcomeSubtitle }}</p>
+        </div>
+
+        <div class="form-error" *ngIf="isError" role="alert">
+          <i class="pi pi-exclamation-circle"></i>
+          <span>{{ ErrorMessage }}</span>
+        </div>
+
+        <!-- Updated by Sivasankar.K On 05/12/2025 for login page UI update; redesigned for branding. -->
+        <form class="form-body" (ngSubmit)="onSubmit()" autocomplete="on">
+          <label for="login-username">Username</label>
+          <span class="field">
+            <i class="pi pi-user field-icon"></i>
+            <input
+              id="login-username"
+              name="username"
+              type="text"
+              pInputText
+              [(ngModel)]="username"
+              (change)="clearErrormessage($event)"
+              placeholder="Email address"
+              autocomplete="username"
+              class="form-input"
+            />
+          </span>
+
+          <div class="label-row">
+            <label for="login-password">Password</label>
+            <a class="forgot" routerLink="/auth/forgetPassword/">Forgot password?</a>
+          </div>
+          <span class="field">
+            <i class="pi pi-lock field-icon"></i>
+            <p-password
+              name="password"
+              inputId="login-password"
+              [(ngModel)]="password"
+              class="password-wrap"
+              (change)="clearErrormessage($event)"
+              inputStyleClass="login-input"
+              [toggleMask]="true"
+              [feedback]="false"
+              placeholder="Password"
+              autocomplete="current-password"
+            ></p-password>
+          </span>
+
+          <button pButton pRipple type="submit" class="login-btn" label="Sign In" icon="pi pi-arrow-right" iconPos="right"></button>
+        </form>
+
+        <p class="form-help" *ngIf="brand.config.footer.helpline">
+          Need help? Call
+          <a [href]="brand.telHref(brand.config.footer.helpline)">{{ brand.config.footer.helpline }}</a>
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer (Settings > Branding > Footer & Contact Details, Social Media Links) -->
+  <footer class="auth-footer">
+    <div class="footer-col footer-brand">
+      <img *ngIf="brand.url(brand.config.assets.footerLogo)" [src]="brand.url(brand.config.assets.footerLogo)" alt="" />
+      <p *ngIf="brand.config.footer.tagline">{{ brand.config.footer.tagline }}</p>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <a *ngIf="brand.config.footer.email" [href]="brand.mailHref(brand.config.footer.email)">
+        <i class="pi pi-envelope"></i>{{ brand.config.footer.email }}
+      </a>
+      <a *ngIf="brand.config.footer.phone" [href]="brand.telHref(brand.config.footer.phone)">
+        <i class="pi pi-phone"></i>{{ brand.config.footer.phone }}
+      </a>
+      <span *ngIf="brand.config.footer.address"><i class="pi pi-map-marker"></i>{{ brand.config.footer.address }}</span>
+    </div>
+
+    <div class="footer-col footer-meta">
+      <div class="socials" *ngIf="brand.config.sections.showSocialLinks && brand.socialLinks.length">
+        <a
+          *ngFor="let link of brand.socialLinks"
+          [href]="link.url"
+          target="_blank"
+          rel="noopener"
+          [attr.aria-label]="link.label"
+          [title]="link.label"
+        >
+          <i [class]="link.icon"></i>
+        </a>
+      </div>
+      <span class="copyright" [innerHTML]="brand.config.footer.copyright"></span>
+      <span class="credit" *ngIf="brand.config.sections.showDevelopedBy && brand.config.footer.developedBy">
+        Developed by
+        <a [href]="brand.config.footer.developedByUrl || brand.config.app.websiteUrl" target="_blank" rel="noopener">
+          {{ brand.config.footer.developedBy }}
+        </a>
+      </span>
+    </div>
+  </footer>
+</div>

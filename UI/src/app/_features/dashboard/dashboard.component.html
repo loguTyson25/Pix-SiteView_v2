@@ -1,0 +1,21 @@
+<div class="grid">
+  <app-tender-stats
+    *ngIf="getPerm(privleges.DASHBOARD_TENDER_COUNT)"
+    ngClass="fulsc"
+    [year]="yearList"
+    [recordCount]="recordCount"
+  ></app-tender-stats>
+
+<app-filter-panel
+  (filtersChanged)="updateFilters($event)"
+  (filterCountChanged)="updateFilterCount($event)">
+</app-filter-panel>
+
+<!-- CAMERA GRID -->
+<app-camera-grid
+  [filters]="filters">
+</app-camera-grid>
+
+
+</div>
+

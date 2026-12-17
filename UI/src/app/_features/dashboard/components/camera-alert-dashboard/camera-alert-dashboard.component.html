@@ -1,0 +1,346 @@
+<div class="alert-dashboard-page">
+  <!-- ══ TOP STATS ══ -->
+  <div class="stats-row">
+    <div class="donut-card">
+      <div class="donut-wrap">
+        <canvas #donutCanvas width="110" height="110"></canvas>
+        <div class="donut-label">
+          <span class="donut-pct">{{ onlinePct }}%</span>
+          <span class="donut-sub">online</span>
+        </div>
+      </div>
+      <div class="donut-total">{{ totalCameras }} total cameras</div>
+    </div>
+
+    <div class="stat-grid">
+      <!-- Online & active -->
+      <div
+        class="stat-card clickable"
+        [class.active]="activeFilter === 'online'"
+        (click)="onStatClick('online')"
+      >
+        <div class="stat-num green">{{ onlineActive }}</div>
+        <div class="stat-lbl">Online</div>
+      </div>
+      <div
+        class="stat-card clickable"
+        [class.active]="activeFilter === 'warning'"
+        (click)="onStatClick('warning')"
+      >
+        <div class="stat-num amber">{{ offlineNew }}</div>
+        <div class="stat-lbl">Offline &lt;2 days</div>
+      </div>
+
+      <!-- Offline 3–10 days (Moderate) — replaces Maintenance mode -->
+      <div
+        class="stat-card clickable"
+        [class.active]="activeFilter === 'moderate'"
+        (click)="onStatClick('moderate')"
+      >
+        <div class="stat-num blue">{{ offlineModerate }}</div>
+        <div class="stat-lbl">Offline 3–10 days</div>
+      </div>
+
+      <div
+        class="stat-card clickable"
+        [class.active]="activeFilter === 'critical'"
+        (click)="onStatClick('critical')"
+      >
+        <div class="stat-num red">{{ offlineOld }}</div>
+        <div class="stat-lbl">Offline &gt;10 days</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OFFLINE CAMERA LIST ══ -->
+  <div class="list-section">
+
+ 
+    <div class="sort-bar">
+         <!-- Export buttons — place after search-container, before sort-bar closes -->
+<button class="sort-btn" (click)="exportExcel()" title="Export to Excel">
+  <i class="pi pi-file-excel" style="color: #22c55e;"></i>
+  Excel
+</button>
+
+<button class="sort-btn" (click)="exportPdf()" title="Export to PDF">
+  <i class="pi pi-file-pdf" style="color: #ef4444;"></i>
+  PDF
+</button>
+      <span class="sort-label">Sort by:</span>
+
+      <!-- Division -->
+      <button
+        class="sort-btn"
+        [class.active]="sorting.fieldName === 'divisionName'"
+        (click)="onSort('divisionName')"
+      >
+        <i class="pi pi-building"></i>
+        Division
+
+        <i
+          *ngIf="sorting.fieldName === 'divisionName'"
+          class="pi sort-arrow"
+          [ngClass]="sorting.sort === 'ASC' ? 'pi-arrow-up' : 'pi-arrow-down'"
+        >
+        </i>
+      </button>
+
+      <!-- District -->
+      <button
+        class="sort-btn"
+        [class.active]="sorting.fieldName === 'districtName'"
+        (click)="onSort('districtName')"
+      >
+        <i class="pi pi-map-marker"></i>
+        District
+
+        <i
+          *ngIf="sorting.fieldName === 'districtName'"
+          class="pi sort-arrow"
+          [ngClass]="sorting.sort === 'ASC' ? 'pi-arrow-up' : 'pi-arrow-down'"
+        >
+        </i>
+      </button>
+
+      <!-- Tender -->
+      <button
+        class="sort-btn"
+        [class.active]="sorting.fieldName === 'tenderNumber'"
+        (click)="onSort('tenderNumber')"
+      >
+        <i class="pi pi-file"></i>
+        Tender No
+
+        <i
+          *ngIf="sorting.fieldName === 'tenderNumber'"
+          class="pi sort-arrow"
+          [ngClass]="sorting.sort === 'ASC' ? 'pi-arrow-up' : 'pi-arrow-down'"
+        >
+        </i>
+      </button>
+
+      <!-- Status -->
+      <button
+        class="sort-btn"
+        [class.active]="sorting.fieldName === 'workStatus'"
+        (click)="onSort('workStatus')"
+      >
+        <i class="pi pi-circle"></i>
+        Status
+
+        <i
+          *ngIf="sorting.fieldName === 'workStatus'"
+          class="pi sort-arrow"
+          [ngClass]="sorting.sort === 'ASC' ? 'pi-arrow-up' : 'pi-arrow-down'"
+        >
+        </i>
+      </button>
+
+      <button class="sort-btn" (click)="toggleExpandAll()">
+  <i class="pi"
+     [ngClass]="expandAll ? 'pi-angle-double-up' : 'pi-angle-double-down'">
+  </i>
+
+  {{ expandAll ? 'Collapse All' : 'Expand All' }}
+</button>
+
+
+
+      <div class="search-container">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search Keyword and Click Enter"
+          [(ngModel)]="searchText"
+          (keyup.enter)="loadAll()"
+        />
+      </div>
+    </div>
+
+    <div class="camera-cards" *ngIf="!loading">
+      <div class="camera-card" *ngFor="let cam of pagedCameras; let i = index">
+        <div
+          class="card-left-border"
+          [ngClass]="{
+            critical: cam.severity === 'critical',
+            moderate: cam.severity === 'moderate',
+            warning: cam.severity === 'warning',
+            online: cam.severity === 'online',
+          }"
+        ></div>
+
+        <!-- Accordion Header -->
+        <div class="card-header accordion-header" (click)="toggleCard(i)">
+          <div class="header-left">
+            <div class="tender-title">
+              Tender Number: {{ cam.tenderNumber }}
+            </div>
+          </div>
+          <div>Division: {{ cam.divisionName }}</div>
+
+          <div>District :{{ cam.districtName }}</div>
+           <div>Location: {{ cam.siteLocation }}</div>
+
+          <div class="status-cell">
+            <span
+              class="status-badge"
+              [ngClass]="'badge-' + getBtnSeverity(cam.workStatus)"
+            >
+              {{ cam.workStatus }}
+            </span>
+          </div>
+
+          <div class="header-right">
+            <i
+              class="pi"
+              [ngClass]="
+               expandAll || expandedIndex === i ? 'pi-chevron-up' : 'pi-chevron-down'
+              "
+            >
+            </i>
+          </div>
+        </div>
+
+        <!-- Accordion Body -->
+        <!-- <div class="accordion-body" [class.expanded]="expandedIndex === i"> -->
+          <div class="accordion-body" [class.expanded]="expandAll || expandedIndex === i">
+          <div class="card-details">
+            <div class="detail-box">
+              <span class="detail-title">Work Type</span>
+              <span class="detail-value">
+                {{ cam.mainCategory }}
+              </span>
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-title">Sub WorkType</span>
+              <span class="detail-value">
+                {{ cam.subcategory }}
+              </span>
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-title">contractorName</span>
+              <span class="detail-value">
+                {{ cam.contractorName }}
+              </span>
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-title">Commencement Date</span>
+              <span class="detail-value">
+                {{ cam.workCommencementDate | date: "dd/MM/yyyy" }}
+              </span>
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-title">Completion Date</span>
+              <span class="detail-value">
+                {{ cam.workCompletionDate | date: "dd/MM/yyyy" }}
+              </span>
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-title"  *ngIf="cam.severity !== 'online'"> Offline Duration </span>
+
+              <span
+                class="detail-value offline"
+                *ngIf="cam.severity !== 'online'"
+              >
+                {{ getAgeLabel(cam) }}
+              </span>
+
+              <!-- <span
+                class="detail-value online"
+                *ngIf="cam.severity === 'online'"
+              >
+                Online
+              </span> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ PAGINATION -->
+<div class="pagination-bar" *ngIf="!loading && filteredCameras.length > 0">
+  <p-paginator
+    [first]="(currentPage - 1) * pageSize"
+    [rows]="pageSize"
+    [totalRecords]="filteredCameras.length"
+    [rowsPerPageOptions]="[9, 18, 27]"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    (onPageChange)="onPaginatorChange($event)"
+  >
+  </p-paginator>
+</div>
+    <!-- ✅ PAGINATION -->
+    <!-- <div class="pagination-bar" *ngIf="!loading && filteredCameras.length > 0">
+      <span class="pag-info">
+        Showing {{ showingFrom }} to {{ showingTo }} of
+        {{ filteredCameras.length }} entries
+      </span>
+
+      <div class="pag-controls">
+     
+        <button
+          class="pag-btn"
+          (click)="goToPage(1)"
+          [disabled]="currentPage === 1"
+        >
+          «
+        </button>
+    
+        <button
+          class="pag-btn"
+          (click)="goToPage(currentPage - 1)"
+          [disabled]="currentPage === 1"
+        >
+          ‹
+        </button>
+
+        <button
+          class="pag-btn"
+          *ngFor="let p of pageNumbers"
+          [class.pag-active]="p === currentPage"
+          (click)="goToPage(p)"
+        >
+          {{ p }}
+        </button>
+
+        <button
+          class="pag-btn"
+          (click)="goToPage(currentPage + 1)"
+          [disabled]="currentPage === totalPages"
+        >
+          ›
+        </button>
+        <button
+          class="pag-btn"
+          (click)="goToPage(totalPages)"
+          [disabled]="currentPage === totalPages"
+        >
+          »
+        </button>
+
+        <select
+          class="pag-select"
+          [(ngModel)]="pageSize"
+          (ngModelChange)="applyFilter(activeFilter)"
+        >
+          <option [value]="9">9</option>
+          <option [value]="18">18</option>
+          <option [value]="27">27</option>
+        </select>
+      </div>
+    </div> -->
+  </div>
+</div>
+
+<app-filter-panel
+  (filtersChanged)="updateFilters($event)"
+  (filterCountChanged)="updateFilterCount($event)"
+>
+</app-filter-panel>

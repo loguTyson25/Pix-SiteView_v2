@@ -1,0 +1,13 @@
+<div *ngIf="(loader.isLoading$ | async)" class="spinner-overlay" role="status" aria-label="Loading">
+    <!-- The loader picture from Settings > Branding; without one, the standard spinner. -->
+    <img
+        *ngIf="brand.url(brand.config.assets.loader); else standardSpinner"
+        class="brand-loader"
+        [class.pulse]="!brand.loaderAnimates"
+        [src]="brand.url(brand.config.assets.loader)"
+        alt=""
+    />
+    <ng-template #standardSpinner>
+        <p-progressSpinner></p-progressSpinner>
+    </ng-template>
+</div>

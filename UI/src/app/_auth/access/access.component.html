@@ -1,0 +1,11 @@
+<div class="status-page">
+    <div class="status-card">
+        <img *ngIf="brand.logo(false)" class="status-logo" [src]="brand.logo(false)" [alt]="brand.config.app.shortName" />
+        <span class="status-icon warn"><i class="pi pi-lock"></i></span>
+        <span class="status-code">403</span>
+        <h1>Access denied</h1>
+        <p>You do not have the necessary permissions. Please contact your administrator.</p>
+        <a class="status-btn" [routerLink]="['/']"><i class="pi pi-arrow-left"></i> Go to Dashboard</a>
+    </div>
+    <span class="status-foot" [innerHTML]="brand.config.footer.copyright"></span>
+</div>

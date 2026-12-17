@@ -1,0 +1,205 @@
+<div class="card">
+  <div class="grid formgrid" style="padding: 0 1rem; margin-bottom: 10px">
+    <h4>Configuration</h4>
+  </div>
+
+  <div class="grid formgrid mb-3">
+    <div class="col-12">
+      <div class="row mb-3">
+        <label class="col-3 col-form-label">Live Count</label>
+        <div class="col-6">
+          <input
+            pInputText
+            type="number"
+            min="1"
+            [(ngModel)]="liveCount"
+            (ngModelChange)="updateLiveRanges()"
+            style="width: 100%"
+          />
+        </div>
+        <div class="col-3">
+          <button pButton class="btn btn-primary" (click)="saveLiveConfig()">
+            Save
+          </button>
+        </div>
+      </div>
+
+      <div class="row mb-3" *ngFor="let r of liveRanges; let i = index">
+        <label class="col-3 col-form-label"> </label>
+
+        <div class="col-3">
+          <p-calendar
+            [timeOnly]="true"
+            hourFormat="24"
+            [showIcon]="true"
+            [readonlyInput]="true"
+            [(ngModel)]="r.from"
+            styleClass="w-100"
+          >
+          </p-calendar>
+        </div>
+
+        <div class="col-3">
+          <p-calendar
+            [timeOnly]="true"
+            hourFormat="24"
+            [showIcon]="true"
+            [readonlyInput]="true"
+            [(ngModel)]="r.to"
+            styleClass="w-100"
+          >
+          </p-calendar>
+        </div>
+      </div>
+
+      <!-- <div class="row mb-4">
+        <div class="col-9 text-end">
+          <button
+            pButton
+            class="btn btn-primary"
+            (click)="saveLiveConfig()">
+            Save
+          </button>
+        </div>
+      </div> -->
+
+      <hr />
+
+      <div class="row mb-3">
+        <label class="col-3 col-form-label">Recording Count</label>
+        <div class="col-6">
+          <input
+            pInputText
+            type="number"
+            min="1"
+            [(ngModel)]="playbackCount"
+            (ngModelChange)="updatePlaybackRanges()"
+            style="width: 100%"
+          />
+        </div>
+        <div class="col-3">
+          <button
+            pButton
+            class="btn btn-primary"
+            (click)="savePlaybackConfig()"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+
+      <div class="row mb-3" *ngFor="let r of playbackRanges; let i = index">
+        <label class="col-3 col-form-label"> </label>
+
+        <div class="col-3">
+          <p-calendar
+            [timeOnly]="true"
+            hourFormat="24"
+            [showIcon]="true"
+            [readonlyInput]="true"
+            [(ngModel)]="r.from"
+            styleClass="w-100"
+          >
+          </p-calendar>
+        </div>
+
+        <div class="col-3">
+          <p-calendar
+            [timeOnly]="true"
+            hourFormat="24"
+            [showIcon]="true"
+            [readonlyInput]="true"
+            [(ngModel)]="r.to"
+            styleClass="w-100"
+          >
+          </p-calendar>
+        </div>
+      </div>
+
+      <!-- <div class="row mb-3">
+        <div class="col-9 text-end">
+          <button
+            pButton
+            class="btn btn-primary"
+            (click)="savePlaybackConfig()">
+            Save
+          </button>
+        </div>
+      </div> -->
+
+      <hr />
+
+      <div class="row mb-3">
+        <label class="col-3 col-form-label"> Snapshot Interval (Hours) </label>
+        <div class="col-6">
+          <input
+            pInputText
+            type="number"
+            min="1"
+            [(ngModel)]="snapshotInterval"
+            style="width: 100%"
+            placeholder="1 = every 1 hour"
+          />
+        </div>
+        <div class="col-3">
+          <button
+            pButton
+            class="btn btn-primary"
+            (click)="
+              saveConfig('SNAPSHOT_INTERVAL_HOURS', snapshotInterval, null)
+            "
+          >
+            Save
+          </button>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-3 col-form-label"> Delete Interval (In Days) </label>
+        <div class="col-6">
+          <input
+            pInputText
+            type="number"
+            min="1"
+            [(ngModel)]="playbackInterval"
+            style="width: 100%"
+            placeholder="1 = every 1 hour"
+          />
+        </div>
+        <div class="col-3">
+          <button
+            pButton
+            class="btn btn-primary"
+            (click)="
+              saveConfig('DELETE_DATE_INTERVAL_HOURS', playbackInterval, null)
+            "
+          >
+            Save
+          </button>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-3 col-form-label"> TV Auto Refresh (MM:SS) </label>
+
+        <div class="col-6">
+          <p-calendar
+            inputId="calendar-timeonly"
+            [(ngModel)]="tvRefreshTime"
+            [timeOnly]="true"
+          />
+        </div>
+
+        <div class="col-3">
+          <button
+            pButton
+            class="btn btn-primary"
+            (click)="saveTvRefreshConfig()"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

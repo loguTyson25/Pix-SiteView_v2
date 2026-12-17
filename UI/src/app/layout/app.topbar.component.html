@@ -1,0 +1,168 @@
+<header class="layout-topbar custom-topbar">
+  <!-- Brand: logo + name, from Settings > Branding -->
+  <a class="topbar-brand" (click)="goToDashboard()" [attr.aria-label]="brand.config.app.shortName + ' dashboard'">
+    <img
+      *ngIf="brand.logo(isDark()); else markOnly"
+      class="brand-logo"
+      [src]="brand.logo(isDark())"
+      [alt]="brand.config.app.shortName"
+    />
+    <ng-template #markOnly>
+      <img
+        *ngIf="brand.url(brand.config.assets.appLogo)"
+        class="brand-mark"
+        [src]="brand.url(brand.config.assets.appLogo)"
+        alt=""
+      />
+    </ng-template>
+
+    <span class="brand-divider" aria-hidden="true"></span>
+
+    <span class="brand-text">
+      <span class="brand-name">{{ brand.config.app.shortName }}</span>
+      <span class="brand-portal" *ngIf="brand.config.sections.showPortalName && brand.config.app.portalName">
+        {{ brand.config.app.portalName }}
+      </span>
+    </span>
+  </a>
+
+  <!-- Centre: page switcher -->
+  <nav class="topbar-center" aria-label="Main">
+    <div class="pill-nav">
+      <button
+        type="button"
+        class="pill"
+        [class.active]="isDashboardActive()"
+        (click)="goToDashboard()"
+      >
+        <i class="pi pi-th-large"></i>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="pill" (click)="openFilter()">
+        <i class="pi pi-sliders-h"></i>
+        <span>Filter</span>
+        <span class="pill-badge" *ngIf="filterCount > 0">{{ filterCount }}</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Right: status shortcuts, settings, theme, user -->
+  <div class="topbar-right">
+    <button
+      type="button"
+      class="icon-btn"
+      *ngxPermissionsOnly="[privleges.CAMERA_ALERT]"
+      (click)="Alert()"
+      [class.active]="isActive('/CamAlert-viewer')"
+      pTooltip="Health Status"
+      tooltipPosition="bottom"
+      aria-label="Health status"
+    >
+      <i class="bi bi-eye-slash-fill"></i>
+    </button>
+
+    <button
+      type="button"
+      class="icon-btn"
+      (click)="inactivedata()"
+      [class.active]="isActive('/in-active-camera')"
+      pTooltip="Completed"
+      tooltipPosition="bottom"
+      aria-label="Completed works"
+    >
+      <i class="pi pi-video"></i>
+      <span class="icon-badge" *ngIf="inactiveCount >= 0">{{ inactiveCount }}</span>
+    </button>
+
+    <!-- Settings -->
+    <div class="settings-wrapper" #settingsWrapper *ngxPermissionsOnly="[privleges.CAMERA_SETTINGS]">
+      <button
+        type="button"
+        class="icon-btn"
+        [class.active]="showSettings || isActive('/user') || isActive('/configuration') || isActive('/Time-Config')"
+        (click)="toggleSettingsDropdown($event)"
+        pTooltip="Settings"
+        tooltipPosition="bottom"
+        aria-label="Settings"
+        [attr.aria-expanded]="showSettings"
+      >
+        <i class="pi pi-cog"></i>
+      </button>
+
+      <div class="settings-dropdown" *ngIf="showSettings" role="menu">
+        <div class="dropdown-head">Settings</div>
+        <button type="button" class="dropdown-item" role="menuitem" (click)="navigateToUserCreate()">
+          <span class="dropdown-icon"><i class="pi pi-user-plus"></i></span>
+          User Manage
+        </button>
+        <button
+          type="button"
+          class="dropdown-item"
+          role="menuitem"
+          (click)="TimeConfig()"
+          *ngxPermissionsOnly="[privleges.CAMERA_CONFIGURATION]"
+        >
+          <span class="dropdown-icon"><i class="pi pi-fw pi-globe"></i></span>
+          Configuration
+        </button>
+        <button
+          type="button"
+          class="dropdown-item"
+          role="menuitem"
+          (click)="openBranding()"
+          *ngxPermissionsOnly="[privleges.CAMERA_CONFIGURATION]"
+        >
+          <span class="dropdown-icon"><i class="pi pi-palette"></i></span>
+          Branding
+        </button>
+        <button
+          type="button"
+          class="dropdown-item"
+          role="menuitem"
+          *ngxPermissionsOnly="[privleges.ROLE_SET_PRIVILEGE]"
+          (click)="setPrivileges()"
+        >
+          <span class="dropdown-icon"><i class="bi bi-shield-check"></i></span>
+          Privileges
+        </button>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="icon-btn"
+      [pTooltip]="isDark() ? 'Light Mode' : 'Dark Mode'"
+      tooltipPosition="bottom"
+      [attr.aria-label]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+      (click)="toggleTheme()"
+    >
+      <i class="bi" [ngClass]="isDark() ? 'bi-brightness-high-fill' : 'bi-moon-stars-fill'"></i>
+    </button>
+
+    <button
+      type="button"
+      class="icon-btn"
+      pTooltip="Sign out"
+      tooltipPosition="bottom"
+      aria-label="Sign out"
+      (click)="log($event)"
+    >
+      <i class="pi pi-sign-out"></i>
+    </button>
+
+    <img
+      *ngIf="brand.url(brand.config.assets.headerRightLogo)"
+      class="partner-logo"
+      [src]="brand.url(brand.config.assets.headerRightLogo)"
+      alt=""
+    />
+
+    <div class="user-chip">
+      <span class="user-avatar" aria-hidden="true">{{ initials }}</span>
+      <span class="user-text">
+        <span class="user-name">{{ user.firstName }} {{ user.lastName }}</span>
+        <span class="user-role">{{ user.userDetails.roleName }}</span>
+      </span>
+    </div>
+  </div>
+</header>

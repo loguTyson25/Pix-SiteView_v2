@@ -1,0 +1,17 @@
+export const environment = {
+  production: true,
+  //apiUrl: '__API_URL__',
+  //apiUrl: 'http://3.110.188.52/api',
+ apiUrl: 'https://localhost:7074/api',
+  //API_BASE_URL: 'http://3.108.9.185',
+  API_BASE_URL: 'https://pixous-time.pixous.info',
+  // API_BASE_URL: 'https://localhost:7074',
+  //  apiUrl: 'https://patrol360.tahdco.com/api',
+  //apiUrl: 'http://time.vsapps.in/api/',
+  // apiUrl: 'https://tahdcotime.pixous.info/api/',
+  // apiUrl: 'https://time.tahdco.com/api/',
+  //apiUrl: 'http://192.168.1.5/api/',
+  //apiUrl: 'http://testtime.tahdco.com:8080/api/',
+  //apiUrl:'https://pixous-time.pixoustech.app/api',
+  //apiUrl: 'https://pixous-time.pixous.info/api/',
+};

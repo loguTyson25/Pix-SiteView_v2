@@ -1,0 +1,45 @@
+//  updated by Sivasankar K on 27/01/2026 for action icon button style changes 
+
+.icon-only-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px !important;
+  width: auto;
+  height: auto;
+}
+
+.icon-only-btn .pi {
+  font-size: 16px;
+}
+
+.icon-only-btn:hover {
+  background: rgba(255, 255, 255, 0.08); /* optional hover */
+  border-radius: 4px;
+}
+
+/* optional color */
+.icon-only-btn.danger .pi {
+  color: #ef4444;
+}
+.action-column button,
+.action-column .p-button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* icon size */
+.action-column .pi {
+  font-size: 16px;
+}
+.header-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  // color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: .4px;
+  white-space: nowrap;
+}

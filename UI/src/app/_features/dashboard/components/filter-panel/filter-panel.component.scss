@@ -1,0 +1,352 @@
+/* ================= OVERLAY ================= */
+.filter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 10000;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ================= PANEL ================= */
+.filter-panel {
+  width: 390px;
+  max-width: 95vw;
+  height: calc(100vh - 20px);
+  margin: 10px;
+  background: #e5e5e5;
+  border-radius: 26px;
+  padding: 20px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.4);
+  animation: slideFromRight 0.25s ease forwards;
+  position: relative;
+  z-index: 10001;
+}
+
+.filter-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f2f2f2;
+  color: #000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+}
+
+.search-wrapper input {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: none;
+  padding: 0 14px 0 42px;
+  background: #cfcfcf;
+  color: #222;
+  font-size: 14px;
+  outline: none;
+}
+
+.clear-btn {
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid #666;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+}
+
+
+.filter-panel label {
+  margin-top: 16px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+}
+
+
+:host ::ng-deep .filter-panel .p-multiselect {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1.5px solid #0b1d3a;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+/* Label */
+:host ::ng-deep .filter-panel .p-multiselect-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  color: #000;
+}
+
+:host ::ng-deep .filter-panel .p-multiselect-label::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dropdown arrow */
+:host ::ng-deep .filter-panel .p-multiselect-trigger {
+  color: #000;
+}
+
+
+/* ===== FORCE ShowClear (X) ICON VISIBILITY ===== */
+:host ::ng-deep .filter-panel .p-multiselect-clear-icon {
+  color: #000 !important; 
+  padding-right: 2px;    /* BLACK in light & dark */
+  opacity: 1 !important;
+  z-index: 2;
+}
+
+:host ::ng-deep .filter-panel .p-multiselect-clear-icon:hover {
+  color: #000 !important;
+}
+
+:host ::ng-deep .p-multiselect-panel {
+  border-radius: 12px;
+  z-index: 20000 !important;
+}
+
+
+/* ===== Force same MultiSelect style for both Light & Dark ===== */
+
+/* Input box */
+:host ::ng-deep .filter-panel .p-multiselect {
+  background: #ffffff !important;
+  border: 1.5px solid #0b1d3a !important;
+  color: #000 !important;
+}
+
+/* Label text */
+:host ::ng-deep .filter-panel .p-multiselect-label {
+  color: #000 !important;
+}
+
+/* Dropdown arrow */
+:host ::ng-deep .filter-panel .p-multiselect-trigger {
+  color: #000 !important;
+}
+
+/* Clear icon */
+:host ::ng-deep .filter-panel .p-multiselect-clear-icon {
+  color: #000 !important;
+  opacity: 1 !important;
+}
+
+/* Dropdown panel */
+:host ::ng-deep .p-multiselect-panel {
+  background: #ffffff !important;
+  color: #000 !important;
+  border-radius: 12px;
+}
+
+/* Dropdown items */
+:host ::ng-deep .p-multiselect-items-wrapper {
+  background: #ffffff !important;
+}
+
+:host ::ng-deep .p-multiselect-item {
+  color: #000 !important;
+}
+
+/* Hover */
+:host ::ng-deep .p-multiselect-item:hover {
+  background: #f0f0f0 !important;
+}
+
+/* ================= FORCE LIGHT MULTISELECT (NO DARK STRIP) ================= */
+
+/* Entire dropdown panel */
+:host ::ng-deep .p-multiselect-panel {
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  color: #000 !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25) !important;
+}
+
+/* Header area (search + select all row) */
+:host ::ng-deep .p-multiselect-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Search container */
+:host ::ng-deep .p-multiselect-filter-container {
+  background: #ffffff !important;
+}
+
+/* Search input */
+:host ::ng-deep .p-multiselect-filter {
+  background: #ffffff !important;
+  border: 2px solid var(--brand-primary-dark) !important;
+  border-radius: 8px !important;
+  color: #000 !important;
+}
+
+/* Search icon */
+:host ::ng-deep .p-multiselect-filter-icon {
+  color: #555 !important;
+}
+
+/* Close (X) button */
+:host ::ng-deep .p-multiselect-close {
+  color: #555 !important;
+}
+
+/* Select-all row */
+:host ::ng-deep .p-multiselect-items-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Items container */
+:host ::ng-deep .p-multiselect-items-wrapper {
+  background: #ffffff !important;
+}
+
+/* Each row */
+:host ::ng-deep .p-multiselect-item {
+  background: #ffffff !important;
+  color: #000 !important;
+}
+
+/* Hover row */
+:host ::ng-deep .p-multiselect-item:hover {
+  background: #f3f4f6 !important;
+}
+
+/* ================= CHECKBOX FIX ================= */
+
+/* Checkbox box */
+:host ::ng-deep .p-checkbox .p-checkbox-box {
+  background: #ffffff !important;
+  border: 1px solid #0b1d3a !important;
+  border-radius: 6px !important
+}
+
+// /* Checked state */
+:host ::ng-deep .p-checkbox .p-checkbox-box.p-highlight {
+  background: #ffffff !important;
+  border-color: var(--brand-primary-dark) !important;
+}
+
+/* Tick icon */
+:host ::ng-deep .p-checkbox .p-checkbox-icon {
+  color: var(--brand-primary-dark) !important;
+  font-weight: bold;
+}
+
+/* Hover */
+:host ::ng-deep .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box:hover {
+  border-color: var(--brand-primary-dark) !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

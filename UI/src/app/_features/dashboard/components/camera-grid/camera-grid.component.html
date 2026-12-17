@@ -1,0 +1,285 @@
+<div class="camera-page">
+  <div
+    class="custom-topbar w-full flex justify-between items-center px-6 py-4 bg-[#0B1220] shadow-lg">
+
+
+<!-- <ng-container *ngxPermissionsOnly="[privleges.CAMERA_CONFIGURATION]">
+ <button
+    *ngIf="chartType" 
+    (click)="toggleGlobalPlayMode()"
+    style="background: var(--surface-card); color: var(--text); border: 1px solid var(--border); 
+           padding: 3px 9px; font-size: 13px; border-color:var(--text);
+   background-color: var(--card-bg);
+  border-radius: 11px !important;
+  border: 1px solid rgba(var(--brand-primary-rgb), 0.45) !important;
+           font-weight: 500; cursor: pointer; height: 36px; line-height: 1;">
+    {{ globalPlayMode === 'live' ? '🔴 Live' : '▶ Playback' }}
+  </button>
+</ng-container> -->
+
+<ng-container *ngxPermissionsOnly="[privleges.CAMERA_LIVESTREAM_ENABLE]">
+  <button
+    *ngIf="chartType"
+    (click)="toggleGlobalPlayMode()"
+    [disabled]="instanceStatus === 'loading'"
+    style="background: var(--surface-card); color: var(--text); border: 1px solid var(--border); 
+           padding: 3px 9px; font-size: 13px; border-color:var(--text);
+           background-color: var(--card-bg);
+           border-radius: 11px !important;
+           border: 1px solid rgba(var(--brand-primary-rgb), 0.45) !important;
+           font-weight: 500; cursor: pointer; height: 36px; line-height: 1;
+           opacity: 1;">
+    <span *ngIf="instanceStatus === 'loading'">⏳ Checking...</span>
+    <span *ngIf="instanceStatus !== 'loading'">
+      {{ globalPlayMode === 'live' ? '🔴 Disable Live' : '🔴 Enable Live' }}
+    </span>
+  </button>
+</ng-container>
+
+
+    <div class="header-title">
+      {{ headerTitle || "Site Cameras" }}
+    </div>
+
+    <!-- <div class="header-title">
+      {{ headerTitle }}
+    </div> -->
+    
+    <div
+      class="right-controls flex items-center gap-2 ml-auto"
+      *ngIf="showToggle"
+    >
+      <span style="margin-right: 5px">Report</span>
+      <p-inputSwitch
+        [(ngModel)]="chartType"
+        (ngModelChange)="changetype()"
+      ></p-inputSwitch>
+      <span style="margin-left: 5px">Camera</span>
+    </div>
+  
+  <!-- <div
+  class="right-controls flex items-center gap-2 ml-auto"
+  *ngIf="showToggle"
+  style="display: flex; align-items: center; gap: 10px;"
+>
+  
+
+  <span style="color: var(--text); font-size: 13px; font-weight: 500;">Report</span>
+  <p-inputSwitch
+    [(ngModel)]="chartType"
+    (ngModelChange)="changetype()"
+  ></p-inputSwitch>
+  <span style="color: var(--text); font-size: 13px; font-weight: 500;">Camera</span>
+</div> -->
+  </div>
+
+  <!-- updated by Sivasankar K on 04/12/2025  for slide view  -->
+  <div *ngIf="chartType">
+    <div class="camera-grid">
+      <div class="grid-3x3">
+        <ng-container>
+          <ng-container *ngFor="let item of alertCameras; let i = index">
+            <div class="camera-card">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  padding: 8px;
+                "
+              >
+                <div class="tender-number">
+                  {{ item.tenderNumber }}
+                </div>
+
+                <button
+                  (click)="openLiveStream(i)"
+                  style="
+                    background: #9ca3af;
+                    color: #000;
+                    border: none;
+                    padding: 3px 8px;
+                    border-radius: 1px;
+                    font-size: 9px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    line-height: 1;
+                  "
+                >
+                  Playback
+                </button>
+              </div>
+              <div class="camera-header">
+                <span class="sec-text">Division: {{ item.divisionName }}</span>
+                <span class="sec-text">District: {{ item.districtName }}</span>
+                <span class="sec-text"
+                  >Site Location: {{ item.siteLocation }}</span
+                >
+
+                <span
+                  class="workStatus"
+                  [ngClass]="getStatusClass(item.workStatus)"
+                >
+                  {{ item.workStatus }}
+                </span>
+              </div>
+
+              <div
+                class="live-indicator"
+                *ngIf="globalPlayMode === 'live' && item.isActive === true"
+              >
+                <span class="live-dot"></span>
+                Live
+              </div>
+              <div
+                class="live-indicator"
+                *ngIf="globalPlayMode === 'playback'"
+              >
+                <span class="live-dot"></span>
+                Playback
+              </div>
+              <div
+                class="live-indicator"
+                *ngIf="item.isActive === false && !item.latestVideoRecord"
+              >
+                <span class="live-dot"></span>
+                Playback
+              </div>
+              <div
+                class="live-indicator"
+                *ngIf="item.isRtspValid === false && item.isActive === true"
+              >
+                <span class="live-dot"></span>
+                Alert
+              </div>
+
+              <!-- <div class="video-wrapper">
+
+                <iframe
+                  *ngIf="item.isRtspValid === true && item.isActive === true"
+                  [src]="item.liveUrl"
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen
+                >
+                </iframe>
+
+                <video
+                  *ngIf="item.isActive === false && item.latestVideoRecord"
+                  [src]="item.latestVideoRecord"
+                  controls
+                  preload="metadata"
+                ></video>
+                <div
+                  *ngIf="item.isActive === false && !item.latestVideoRecord"
+                  class="no-recording"
+                >
+                  No recording found
+                </div>
+
+                <div
+                  *ngIf="item.isRtspValid === false && item.isActive === true"
+                  class="no-recording"
+                >
+                  <div class="alert-text">
+                    {{ item.error || "Camera unavailable" }}
+                  </div>
+                </div>
+              </div> -->
+            
+            <div class="video-wrapper" style="position: relative;">
+
+               <div class="cam-fs-overlay" style="display:none;">
+    <span>Division: {{ item.divisionName }}</span>
+    <span>District: {{ item.districtName }}</span>
+    <span>Location: {{ item.siteLocation }}</span>
+    <span>Tender: {{ item.tenderNumber }}</span>
+  </div>
+
+  <!-- ✅ ADD: custom fullscreen button -->
+  <button class="cam-fs-btn" (click)="openFullscreen($event)">⛶</button>
+
+  <!-- GLOBAL LIVE MODE → show iframe for active cameras -->
+  <iframe
+    *ngIf="globalPlayMode === 'live' && item.isActive === true"
+    [src]="item.liveUrl"
+    allow="autoplay; encrypted-media">
+  </iframe>
+
+  <!-- GLOBAL LIVE MODE + inactive camera → no live available -->
+  <div *ngIf="globalPlayMode === 'live' && item.isActive === false" class="no-recording">
+    No recording found
+  </div>
+   <div *ngIf="globalPlayMode === 'live' && !item.liveUrl" class="no-recording">
+    No recording found
+  </div>
+
+  <!-- GLOBAL PLAYBACK MODE (default) → show snapshot then video -->
+  <ng-container *ngIf="globalPlayMode === 'playback'">
+    <img
+      *ngIf="!item._videoLoaded && item.snapshotUrl"
+      [src]="item.snapshotUrl"
+      style="width:100%; height:100%; object-fit:cover;
+             position:absolute; top:0; left:0; z-index:1;"
+      alt="Loading..."
+    />
+    <video
+      *ngIf="item.latestVideoRecord"
+      [src]="item.latestVideoRecord"
+      controls
+      autoplay
+      playsinline
+      loop
+      [muted]="true"
+      preload="metadata"
+      style="width:100%; height:100%; display:block;"
+      (loadeddata)="item._videoLoaded = true"
+      (error)="item._videoLoaded = false">
+    </video>
+    <div *ngIf="!item.latestVideoRecord" class="no-recording">
+      No recording found
+    </div>
+  </ng-container>
+
+</div>
+            
+            
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+
+      <div>
+        <!-- updated by Sivasankar K on 27/01/2026 for  paginator update -->
+
+        <p-paginator
+          [first]="first"
+          [rows]="rows"
+          [totalRecords]="total"
+          [rowsPerPageOptions]="rowsPerPageOptions"
+          [showCurrentPageReport]="true"
+          currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+          (onPageChange)="onPageChange($event)"
+        >
+        </p-paginator>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!chartType">
+    <app-datatable-pagination
+      [records]="configurationList"
+      [cols]="cols"
+      [fileName]="'Camera'"
+      [rows]="rows"
+      [total]="total"
+      [actions]="actions"
+      [defaultSortField]="defaultSortField"
+      [hasActiveInactive]="false"
+      [filterModel]="tableFilterModel"
+      (changefilter)="changefilter($event)"
+      (iconAction)="handleIconAction($event)"
+      [canShowAction]="false"
+    >
+    </app-datatable-pagination>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="status-page">
+    <div class="status-card">
+        <img *ngIf="brand.logo(false)" class="status-logo" [src]="brand.logo(false)" [alt]="brand.config.app.shortName" />
+        <span class="status-icon "><i class="pi pi-compass"></i></span>
+        <span class="status-code">404</span>
+        <h1>Page not found</h1>
+        <p>The page you asked for does not exist or has moved.</p>
+        <a class="status-btn" [routerLink]="['/']"><i class="pi pi-arrow-left"></i> Go to Dashboard</a>
+    </div>
+    <span class="status-foot" [innerHTML]="brand.config.footer.copyright"></span>
+</div>

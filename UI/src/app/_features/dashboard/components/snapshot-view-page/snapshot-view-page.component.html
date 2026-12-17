@@ -1,0 +1,135 @@
+<div class="snapshot-container">
+
+  <div class="top-info-bar">
+  <span>Division: {{ header.division }}</span>
+  <span>District: {{ header.district }}</span>
+  <span>Tender Reference No: {{ header.tender }}</span>
+  <span>Contractor Company Name: {{ header.contractorCompanyName }}</span>
+  <span>Status: {{ header.status }}</span>
+</div>
+
+  <header class="cam-header">
+        
+
+    <!-- LEFT -->
+    <button class="back-btn" (click)="goBack()"> Back</button>
+
+      <h2>Photos</h2>
+
+    <!-- RIGHT -->
+    <!-- <div class="action-buttons" *ngIf="snapshots.length">
+      <button class="download-btn" (click)="downloadSelected()">
+        Download Selection
+      </button>
+
+      <button class="clear-selected-btn" (click)="clearSelection()">
+        Clear Selection
+      </button>
+    </div> -->
+
+    <div class="action-buttons">
+
+  <button class="download-btn"
+          (click)="downloadSelected()"
+          [disabled]="!snapshots?.length">
+    Download Selection
+  </button>
+
+  <button class="clear-selected-btn"
+          (click)="clearSelection()"
+          [disabled]="!snapshots?.length">
+    Clear Selection
+  </button>
+
+</div>
+
+
+  </header>
+
+  <div *ngIf="loading" class="loading">Loading Photos...</div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+
+
+<!-- HEADER INFO BAR -->
+
+
+
+<div class="snapshot-grid" *ngIf="snapshots.length">
+
+  <div class="snapshot-card" *ngFor="let img of snapshots">
+
+   <input type="checkbox"
+       class="select-box"
+       [(ngModel)]="img.selected"
+       (click)="$event.stopPropagation()" />
+
+  <img [src]="img.imageUrl" (click)="openPreview(img)" />
+
+    <!-- Meta -->
+    <div class="snapshot-meta">
+      <div class="snapshot-date">{{ img.date }}</div>
+      <div class="snapshot-time">{{ img.time }}</div>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- IMAGE PREVIEW POPUP -->
+<div class="preview-overlay" *ngIf="showPreview" (click)="closePreview()">
+
+  <div class="preview-modal" (click)="$event.stopPropagation()">
+
+    <button class="close-preview" (click)="closePreview()"><i class="pi pi-times"></i></button>
+
+    
+
+    <img [src]="previewImage?.imageUrl" class="preview-image" />
+
+    <!-- <div class="preview-meta">
+      <div>Date and Time : {{ previewImage?.date }} : {{ previewImage?.time }}</div>
+    </div> -->
+
+    <div class="preview-meta">
+  <span class="preview-date">{{ previewImage?.date }}</span>
+  <span class="preview-time">{{ previewImage?.time }}</span>
+</div>
+
+
+
+    <button class="download-btn"
+        (click)="downloadSingle(previewImage!, getPreviewIndex())"> Download</button>
+
+  </div>
+
+</div>
+
+<div *ngIf="totalSnapshots > 0">
+  <p-paginator
+    [first]="first"
+    [rows]="rows"
+    [totalRecords]="totalSnapshots"
+    [rowsPerPageOptions]="rowsPerPageOptions"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    (onPageChange)="onPageChange($event)">
+  </p-paginator>
+</div>
+
+  <div *ngIf="!loading && !snapshots.length" class="no-data">
+    No Photos found
+  </div>
+
+
+
+
+
+  <!-- PAGINATION -->
+
+
+
+
+</div>
